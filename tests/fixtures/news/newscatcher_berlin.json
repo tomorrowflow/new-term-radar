@@ -1,0 +1,99 @@
+{
+ "query": "Berlin",
+ "effort": "medium",
+ "sort_by": "relevancy",
+ "took_ms": 3977,
+ "window": {
+  "search_window": "1d",
+  "hours": 24.0,
+  "from": "2026-12-03T17:50:03.639301+00:00",
+  "to": "2026-12-04T17:50:03.639301+00:00"
+ },
+ "count": 20,
+ "results": [
+  {
+   "id": "0408af2b4fe42e9d0ae072139c5e36cc",
+   "title": "Berlin droht Haushaltsnotlage: Rechnungshof rügt 70-Milliarden-Schuldenberg",
+   "language": "de",
+   "url": "https://www.hna.de/wirtschaft/berlin-droht-haushaltsnotlage-schuldenberg-auf-rekordhoehe-zr-94622438.html",
+   "source": {
+    "domain": "hna.de",
+    "name": "HNA"
+   },
+   "published_at": "2026-12-04T09:43:27+00:00",
+   "crawled_at": "2026-12-04T09:45:25+00:00",
+   "content_type": "news_report",
+   "story": {
+    "id": "5f8205ec0d3c4f033a072305d458e5c2",
+    "newsrooms": 20
+   },
+   "score": 34.7552,
+   "country": "DE",
+   "snippet": "Der Rechnungshof warnt Berlin vor einer Haushaltsnotlage: Schuldenberg bei 70 Milliarden Euro, verfehlte Sparziele und Umgehung der Schuldenbremse.",
+   "summary": "Der Berliner Rechnungshof warnt vor einer Haushaltsnotlage, da die Schulden im Kernhaushalt Ende 2025 auf 69,8 Milliarden Euro gestiegen sind."
+  },
+  {
+   "id": "120ce08fae0197ba5a52f910c01fe204",
+   "title": "Zwei Tote in Berliner Wohnung",
+   "language": "de",
+   "url": "https://web.de/magazine/regio/berlin/tote-berliner-wohnung-haftbefehl-erlassen-43016382",
+   "source": {
+    "domain": "web.de",
+    "name": "Web Dev"
+   },
+   "published_at": "2026-12-04T13:04:07+00:00",
+   "crawled_at": "2026-12-04T13:35:35+00:00",
+   "content_type": "news_report",
+   "story": {
+    "id": "24229eb6a7e3f4ec5c7420e0519bfac9",
+    "newsrooms": 9
+   },
+   "score": 34.3858,
+   "country": "DE",
+   "snippet": "Polizisten finden eine Frau und einen Mann niedergestochen in einer Wohnung. Für beide gibt es keine. Auf dem Balkon wird ein Mann entdeckt. Er soll die Tat begangen haben.",
+   "summary": "Nach dem Fund zweier tot erstochener Personen in einer Berliner Wohnung wurde ein 38-jähriger Mann wegen dringenden Tatverdachts des Totschlags festgenommen."
+  },
+  {
+   "id": "c3993eeec1935a66f186d4ed037623ec",
+   "title": "Regierungsbildung in Berlin - Rot-Grün-Rot steht vor schwierigen Diskussionen zum Haushalt",
+   "language": "de",
+   "url": "https://www.sueddeutsche.de/politik/regierungsbildung-in-berlin-rot-gruen-rot-steht-vor-schwierigen-diskussionen-zum-haushalt-dpa.urn-newsml-dpa-com-20090101-261204-930-96542",
+   "source": {
+    "domain": "sueddeutsche.de",
+    "name": "Süddeutsche Zeitung"
+   },
+   "published_at": "2026-12-04T12:51:53+00:00",
+   "crawled_at": "2026-12-04T13:10:35+00:00",
+   "content_type": "news_report",
+   "story": {
+    "id": "90944cdf603907dd4b7208f2de13a0c2",
+    "newsrooms": 6
+   },
+   "score": 34.3035,
+   "country": "DE",
+   "snippet": "Berlin (dpa/bb) - Linke, Grüne und SPD in Berlin stellen sich bei den weiteren Koalitionsverhandlungen auf schwierige Diskussionen über Haushaltsfragen ein. Grünen-Fraktionsvorsitzender Werner Graf…",
+   "summary": "Die Berliner Koalition aus SPD, Grünen und Linken bereitet sich auf schwierige Haushaltsverhandlungen vor, während der Stabilitätsrat eine mögliche Haushaltsnotlage prüft."
+  },
+  {
+   "id": "82012243e58f71fb659420b309be8221",
+   "title": "Berlin-Neukölln - Ermittlungen nach Schüssen auf Lokal in Neukölln",
+   "language": "de",
+   "url": "https://www.sueddeutsche.de/panorama/berlin-neukoelln-ermittlungen-nach-schuessen-auf-lokal-in-neukoelln-dpa.urn-newsml-dpa-com-20090101-261204-930-97430",
+   "source": {
+    "domain": "sueddeutsche.de",
+    "name": "Süddeutsche Zeitung"
+   },
+   "published_at": "2026-12-04T14:17:52+00:00",
+   "crawled_at": "2026-12-04T14:41:35+00:00",
+   "content_type": "news_report",
+   "story": {
+    "id": "998284082adeed60cd8bfdc97b00fd0e",
+    "newsrooms": 8
+   },
+   "score": 34.2461,
+   "country": "DE",
+   "snippet": "Berlin (dpa/bb) - Nach einem Schuss auf ein Lokal im Neuköllner Körnerkiez sind zwei Männer festgenommen worden. Wie die Generalstaatsanwaltschaft Berlin mitteilte, soll ein 35-Jähriger am…",
+   "summary": "Nach Schüssen auf ein Lokal im Berliner Neuköllner Körnerkiez wurden zwei Männer mit geladenen Schusswaffen festgenommen."
+  }
+ ]
+}

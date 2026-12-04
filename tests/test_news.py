@@ -265,3 +265,27 @@ def test_a_busy_feed_gives_only_its_newest_headlines():
     assert len(got.headlines) == 3
     everything = sources.collect([src("gn/berlin")], NOW, 24 * 30, fixture)
     assert {h.title for h in got.headlines} == {h.title for h in sorted(everything.headlines, key=lambda h: h.published)[-3:]}
+
+
+NEWSCATCHER = {"name": "NewsCatcher Berlin", "format": "newscatcher", "url": "nc/berlin", "region": "berlin"}
+
+
+def test_newscatcher_gives_each_story_its_newsroom_count_and_sends_the_key(monkeypatch):
+    monkeypatch.setenv("NEWSCATCHER_API_KEY", "k" * 40)
+    sent = []
+
+    def get(url, headers=None):
+        sent.append(headers)
+        return (FIX / "newscatcher_berlin.json").read_bytes()
+    got = sources.collect([NEWSCATCHER], NOW, 24 * 30, get)
+    audit = next(h for h in got.headlines if "Rechnungshof" in h.title)
+    assert audit.newsrooms == 20 and audit.outlet == "hna.de" and audit.url.startswith("https://www.hna.de/")
+    assert sent == [{"x-api-key": "k" * 40}]
+    story = briefing._story("x", [audit])
+    assert story.n_outlets == 20
+
+
+def test_without_a_newscatcher_key_the_source_is_quiet(monkeypatch):
+    monkeypatch.delenv("NEWSCATCHER_API_KEY", raising=False)
+    got = sources.collect([NEWSCATCHER], NOW, 24, lambda url, headers=None: b"must not be fetched")
+    assert got.headlines == [] and got.failed == []

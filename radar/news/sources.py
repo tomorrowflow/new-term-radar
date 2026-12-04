@@ -8,6 +8,7 @@ articles it already formed; every other format gives Headlines.
 from __future__ import annotations
 
 import json
+import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -28,7 +29,7 @@ REGIONS: tuple[Region, ...] = ("berlin", "deutschland", "europa", "welt")
 PUBLIC = ("tagesschau.de", "deutschlandfunk.de", "rbb24.de")     # first among a story's links, in this order
 TIMEOUT = 30
 WORKERS = 8
-Fetch = Callable[[str], bytes]
+Fetch = Callable[..., bytes]     # (url) or (url, headers)
 
 
 @dataclass(frozen=True)
@@ -41,6 +42,7 @@ class Headline:
     source: str
     summary: str = ""
     also: tuple[str, ...] = ()   # the other outlets a Google News "Full Coverage" list names
+    newsrooms: int = 0           # how many newsrooms NewsCatcher found carrying the story
 
 
 @dataclass
@@ -52,7 +54,7 @@ class Story:
     outlets: set[str]
     links: list[tuple[str, str]]     # (outlet, url)
     kite_category: str = ""
-    kite_outlets: int = 0            # Kite's own count; its domain list can be one short
+    counted: int = 0                 # a source's own count: Kite's outlets (its domain list can be one short), NewsCatcher's newsrooms
     built: datetime | None = None    # when Kite built the file this cluster is from
     region: Region | None = None
     hard: bool = True
@@ -61,17 +63,18 @@ class Story:
 
     @property
     def n_outlets(self) -> int:
-        return max(self.kite_outlets, len(self.outlets))
+        return max(self.counted, len(self.outlets))
 
     def merge(self, other: Story) -> None:
         """Takes in a story the model found to report the same event."""
         self.outlets |= other.outlets
-        self.kite_outlets = max(self.kite_outlets, other.kite_outlets)
+        self.counted = max(self.counted, other.counted)
         have = {o for o, _ in self.links}
         self.links += [(o, u) for o, u in other.links if o not in have]
 
     def add(self, h: Headline) -> None:
         self.outlets.update((h.outlet, *h.also))
+        self.counted = max(self.counted, h.newsrooms)
         if h.url and h.outlet not in {o for o, _ in self.links}:
             self.links.append((h.outlet, h.url))
 
@@ -113,7 +116,7 @@ def kite(src: dict, fetch: Fetch) -> list[Story]:
         out.append(Story(key=f"kite-{src['region']}-{c['cluster_number']}", region_hint=src["region"], title=c["title"].strip(),
                          summary=_CITATION.sub("", c.get("short_summary") or "").strip(), outlets=outlets,
                          links=list(links.items()), kite_category=c.get("category") or "",
-                         kite_outlets=int(c.get("unique_domains") or 0), built=built))
+                         counted=int(c.get("unique_domains") or 0), built=built))
     return out
 
 
@@ -174,12 +177,30 @@ def rss(src: dict, fetch: Fetch) -> list[Headline]:
             for it in rss_items(fetch(src["url"])) if it["url"] and not is_redirect(it["url"])]
 
 
+def newscatcher(src: dict, fetch: Fetch) -> list[Headline]:
+    """NewsCatcher's search, one article a story (collapse=story) with the number of newsrooms that carry it.
+    Without NEWSCATCHER_API_KEY the source gives nothing rather than failing the footer every morning."""
+    key = os.environ.get("NEWSCATCHER_API_KEY", "").strip()
+    if not key:
+        return []
+    out = []
+    for r in json.loads(fetch(src["url"], {"x-api-key": key})).get("results", []):
+        url = r.get("url") or ""
+        if not r.get("title") or not url or not r.get("published_at"):
+            continue
+        out.append(Headline(title=" ".join(r["title"].split()), url=url, outlet=domain((r.get("source") or {}).get("domain") or url),
+                            published=_utc(datetime.fromisoformat(r["published_at"])), region_hint=src["region"],
+                            source=src["name"], summary=" ".join((r.get("summary") or r.get("snippet") or "").split()),
+                            newsrooms=int((r.get("story") or {}).get("newsrooms") or 0)))
+    return out
+
+
 PARSERS: dict[str, Callable[[dict, Fetch], list[Headline] | list[Story]]] = {
-    "kite": kite, "tagesschau": tagesschau, "google-news": google_news, "rss": rss}
+    "kite": kite, "tagesschau": tagesschau, "google-news": google_news, "rss": rss, "newscatcher": newscatcher}
 
 
-def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+def fetch(url: str, headers: dict | None = None) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
         return res.read()
 

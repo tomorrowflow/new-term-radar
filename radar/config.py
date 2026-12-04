@@ -105,6 +105,9 @@ DEFAULTS = {
         {"name": "Kite Europa", "format": "kite", "url": "https://news.kagi.com/europe.json", "region": "europa"},
         {"name": "Kite Welt", "format": "kite", "url": "https://news.kagi.com/world.json", "region": "welt"},
         {"name": "tagesschau Berlin", "format": "tagesschau", "url": "https://www.tagesschau.de/api2u/news/?regions=3", "region": "berlin"},
+        # Kite has about five Berlin stories a day; one search a run, about 30 a month, needs NEWSCATCHER_API_KEY
+        {"name": "NewsCatcher Berlin", "format": "newscatcher", "region": "berlin",
+         "url": "https://api.newscatcherapi.com/news-api/search?q=Berlin&languages=de&countries=DE&search_window=1d&limit=30&collapse=story&min_newsrooms=3"},
         {"name": "tagesschau", "format": "tagesschau", "url": "https://www.tagesschau.de/api2u/homepage", "region": "deutschland"},
         {"name": "Google News", "format": "google-news", "url": "https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de", "region": "deutschland"},
         {"name": "Google News Berlin", "format": "google-news",

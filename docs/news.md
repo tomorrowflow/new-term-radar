@@ -16,9 +16,10 @@ python -m radar news --json                             # prints the JSON
 | Kite (Kagi News) | `kite` | one file per region | The backbone: stories already clustered, with the number of outlets. Built about 10:00 UTC, so at 05:30 it is about 19 hours old |
 | tagesschau API | `tagesschau` | Berlin (`news/?regions=3`, rbb24 pages); the homepage by `ressort` | The public broadcasters' own pages and links |
 | Google News | `google-news` | Deutschland, Berlin, Welt | Outlet counts, from each item's source and its "Full Coverage" list. No links: they are Google redirects |
+| NewsCatcher | `newscatcher` | Berlin (`search?q=Berlin`, one article a story) | The number of newsrooms carrying each Berlin story (20 for the Rechnungshof report where our own count found 11), and Berlin stories the feeds miss. Needs `NEWSCATCHER_API_KEY`; without it the source is skipped. One call a run. Without a search term it returns large general stories, not the day's top ones, so the other regions stay with Kite and Google News |
 | RSS | `rss` | rbb24, Tagesspiegel, Berliner Zeitung, Morgenpost; DLF, Spiegel, Zeit; Euronews, Politico Europe, EUobserver; BBC, Al Jazeera | The night since Kite was built, Berlin above all (Kite has about 5 Berlin stories) |
 
-On 4 December 2026 the 21 default sources gave 38 Kite stories and 604 headlines from the last 24 hours.
+On 4 December 2026 the 21 default sources (before NewsCatcher) gave 38 Kite stories and 604 headlines from the last 24 hours.
 
 A source that cannot be reached, or whose format changed, is left out and named in the footer. When no Kite file can be read, the model groups the other headlines by itself, and the report starts with "_Kite nicht erreichbar, eigene Gruppierung._".
 
