@@ -10,7 +10,7 @@ from radar import aisa, config
 from radar.news import briefing, memory, render, sources
 
 FIX = Path(__file__).parent / "fixtures" / "news"
-NOW = datetime(2026, 12, 4, 7, 30, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 4, 10, 0, tzinfo=timezone.utc)     # 4 December in every zone from UTC-9 to UTC+13
 TODAY = date(2026, 12, 4)
 SOURCES = [
     {"name": "Kite Berlin", "format": "kite", "url": "kite/berlin", "region": "berlin"},
@@ -146,7 +146,7 @@ def test_a_briefing_ranks_by_outlets_and_keeps_hard_news(news_cfg, tmp_path, mon
         assert public == sorted(public, reverse=True) and len(s["links"]) <= 3
     obdach = next(s for s in report["regions"]["berlin"] if "Obdachlose" in s["title"])
     assert obdach["outlets"] >= 3 and obdach["links"][0]["outlet"] == "rbb24.de"
-    assert "Kite-Stand: 03.12. 09:55 UTC, 22 Std. alt." in md
+    assert "Kite-Stand: 03.12. 09:55 UTC, 24 Std. alt." in md
     assert "Kite nicht erreichbar" not in md
     assert sum(1 for s in chat.calls if s is briefing.CLASSIFY_SYSTEM) <= 2
     assert render.teaser(report).splitlines()[0] == "Berlin: " + report["regions"]["berlin"][0]["title"]
