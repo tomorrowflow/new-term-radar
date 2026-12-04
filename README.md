@@ -443,6 +443,10 @@ DeepSeek Harness does not pass the variables that look like keys on to a server,
 
 With `RADAR_VIEW_TOKEN` set, the container also serves two Thoughtworks-style tech radars of what it found (self-hosted AI, and AI keywords), rebuilt each week with the blips' movement, and the skill records what you adopted. See [docs/tech-radar.md](docs/tech-radar.md).
 
+### News briefing (German)
+
+`python -m radar news` writes a German morning briefing: the hard news of the day for Berlin, Deutschland, Europa and Welt, at most five stories each, ranked by how many outlets carry them, with stories that run for days collected under "Entwicklung". It reads Kagi News (Kite), the tagesschau API, Google News and a dozen RSS feeds, and costs about $0.10 to $0.15 a run in model calls. In the container, `RADAR_NEWS_AT=05:30` runs it each morning and `GET /news/latest` returns it. See [docs/news.md](docs/news.md).
+
 ## Run it on GitHub Actions
 
 `.github/workflows/radar.yml` runs `sources` every 8 hours and `daily` once a day, keeps the state in the Actions cache, and writes each report to the run summary. It is off until you opt in:

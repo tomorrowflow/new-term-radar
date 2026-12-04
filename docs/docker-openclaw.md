@@ -75,6 +75,8 @@ The radar finds new names only by comparing today with an earlier run, so it is 
 
 To run once a day instead, also set `RADAR_DAILY_AT=05:00` and `TZ=Europe/Berlin` (or your zone). The container then runs only one full `daily`, X and Hugging Face included, at that local time.
 
+For the German news briefing ([news.md](news.md)), set `RADAR_NEWS_AT=05:30`. It runs each day at that time in `TZ`, with or without `RADAR_SCHEDULE`.
+
 ## 6. Optional: an RSS feed
 
 The container serves an RSS 2.0 feed of the last 30 `daily` and `sources` reports, newest first. Each item title starts with the first names that the report found, and the item body is the full report as HTML. Most feed readers cannot send an `Authorization` header, so this endpoint also accepts the token in the URL:

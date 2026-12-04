@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **News briefing** ([docs/news.md](docs/news.md)): `python -m radar news` writes a German morning briefing, Berlin,
+  Deutschland, Europa and Welt, at most five hard-news stories each, ranked by outlets, with an "Entwicklung" section for
+  stories that run for days (`state/news.db`). Kagi News (Kite) is the backbone; tagesschau, Google News and RSS feeds
+  add outlets and the night. A model (`news.model`, Claude Haiku 5.5) groups the headlines, picks each story's region
+  and writes the German text. Over HTTP: the `news` job, `GET /news/latest` and the page at `/news/<view-token>/`.
+  `RADAR_NEWS_AT=HH:MM` runs it daily in local time.
 - **Tech radar** ([docs/tech-radar.md](docs/tech-radar.md)): two Thoughtworks-style radars drawn with
   build-your-own-radar, served by the container. `self-hosted-ai` puts the AI things a team can run itself in Models,
   Platforms & Runtimes, Tools & Apps and Techniques & Standards. A model (`techradar.model`, Claude Haiku 5.5) sorts each
