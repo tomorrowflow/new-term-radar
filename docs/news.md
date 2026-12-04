@@ -53,7 +53,7 @@ A source that cannot be reached, or whose format changed, is left out and named 
 
 ## Cost
 
-About eight model calls a run: one group call per 120 headlines (6 on a day of 600 headlines) and one classify call per 50 stories (2 for the pre-ranked stories). At Claude Haiku's rates that is an estimate of $0.10 to $0.15 a run, mostly the German text the classify calls write. The feeds are free. tagesschau allows 60 calls an hour; a run makes 2.
+About eight model calls a run: one group call per 120 headlines (each source gives at most its 30 newest, about 400 a day, so 4 calls), one classify call per 25 pre-ranked stories (3), and one call that merges stories filed under two regions. The run on 2026-12-04 cost $0.31 and took 3 minutes, about $9 a month. Most of it is Haiku's reasoning, which counts as output: a group call reasons for about 6,000 tokens before its answer of about 1,000. gpt-4.1-mini costs a tenth but called 95 of 120 headlines noise in the same test, so Haiku stays. The feeds are free. tagesschau allows 60 calls an hour; a run makes 2.
 
 ## Licences
 

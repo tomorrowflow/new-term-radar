@@ -445,7 +445,7 @@ With `RADAR_VIEW_TOKEN` set, the container also serves two Thoughtworks-style te
 
 ### News briefing (German)
 
-`python -m radar news` writes a German morning briefing: the hard news of the day for Berlin, Deutschland, Europa and Welt, at most five stories each, ranked by how many outlets carry them, with stories that run for days collected under "Entwicklung". It reads Kagi News (Kite), the tagesschau API, Google News and a dozen RSS feeds, and costs about $0.10 to $0.15 a run in model calls. In the container, `RADAR_NEWS_AT=05:30` runs it each morning and `GET /news/latest` returns it. See [docs/news.md](docs/news.md).
+`python -m radar news` writes a German morning briefing: the hard news of the day for Berlin, Deutschland, Europa and Welt, at most five stories each, ranked by how many outlets carry them, with stories that run for days collected under "Entwicklung". It reads Kagi News (Kite), the tagesschau API, Google News and a dozen RSS feeds, and costs about $0.30 a run in model calls. In the container, `RADAR_NEWS_AT=05:30` runs it each morning and `GET /news/latest` returns it. See [docs/news.md](docs/news.md).
 
 ## Run it on GitHub Actions
 
