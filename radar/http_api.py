@@ -15,6 +15,7 @@ Every request but /health needs `Authorization: Bearer $RADAR_API_TOKEN`.
                                {"command": "sources"}
                                {"command": "daily", "skip": ["x", "hf"], "weekly": ["asks", "sellers"]}
                                {"command": "techradar"}
+                               {"command": "news"}
   GET  /jobs                 the jobs this process has run, newest first
   GET  /jobs/<id>            one job: status queued|running|done|failed, and its output when done
   GET  /jobs/<id>/report.json  the full report.json of a `daily` job
@@ -25,6 +26,8 @@ Every request but /health needs `Authorization: Bearer $RADAR_API_TOKEN`.
   POST /radar/mark           {"term": "hermes agent", "ring": "adopt"|"hold"|"drop"|"auto",
                               "quadrant": "Tools & Apps", "note": "..."}: a person's call on a term
                              of the self-hosted AI radar; rebuilds this week's edition. Free.
+  GET  /news/latest          the newest news briefing (docs/news.md): `report` (its JSON), `teaser`
+                             (one line per region), `markdown`, and `page`, the link to show a person.
 
 The tech radar pages (docs/tech-radar.md) take RADAR_VIEW_TOKEN in the path instead, a token
 that can only read them, so a link pasted into a chat cannot start paid jobs:
@@ -33,12 +36,15 @@ that can only read them, so a link pasted into a chat cannot start paid jobs:
   GET  /radar/<view-token>/<radar>       the build-your-own-radar page for one radar
   GET  /radar/<view-token>/data/<file>   an edition in BYOR's JSON
   GET  /radar/app/<radar>/...            the BYOR page itself (static, no data)
+  GET  /news/<view-token>/               the newest news briefing as a page
 
 Jobs run one at a time, in a subprocess of the command line, so two runs never write the
 same state at once. With RADAR_SCHEDULE=on the same queue also takes the schedule of
 .github/workflows/radar.yml: `sources` at 00:00, 08:00 and 16:00 UTC, `daily --skip x,hf`
 at 01:30 UTC. RADAR_DAILY_AT=HH:MM replaces that with one full `daily` run a day at that
-time in the container's TZ. The job list lives in memory; reports stay in RADAR_STATE/reports.
+time in the container's TZ. RADAR_NEWS_AT=HH:MM runs the news briefing each day at that time in
+the container's TZ, with or without RADAR_SCHEDULE and RADAR_DAILY_AT. The job list lives in
+memory; reports stay in RADAR_STATE/reports.
 """
 from __future__ import annotations
 
@@ -64,6 +70,7 @@ from xml.sax.saxutils import escape
 
 from . import __main__ as cli
 from . import notify, techradar
+from .news import briefing as news, render as news_render
 
 WEEKLY = {"asks": "--asks", "sellers": "--sellers", "new-sites": "--new-sites", "revenue": "--revenue", "feeds": "--feeds"}
 TIMEOUT_S = 45 * 60
@@ -102,6 +109,8 @@ def argv_for(body: dict, report: Path) -> list[str]:
         return ["pains", topic, "--json", *common]
     if command == "techradar":
         return ["techradar", "--json", *common]
+    if command == "news":
+        return ["news", *common, "--out", str(report)]
     if command in ("sources", "daily"):
         skip, weekly = body.get("skip") or [], body.get("weekly") or []
         if not set(skip) <= cli.SKIPPABLE:
@@ -109,7 +118,7 @@ def argv_for(body: dict, report: Path) -> list[str]:
         if command == "sources" and weekly or not set(weekly) <= WEEKLY.keys():
             raise ValueError(f"weekly: `daily` only, any of {sorted(WEEKLY)}")
         return [command, *common, "--out", str(report), *(["--skip", ",".join(skip)] if skip else []), *[WEEKLY[w] for w in weekly]]
-    raise ValueError("command: keywords, pains, sources, daily or techradar")
+    raise ValueError("command: keywords, pains, sources, daily, techradar or news")
 
 
 class Jobs:
@@ -176,15 +185,26 @@ class Jobs:
         return path if path.exists() else None
 
 
+def _at(var: str) -> tuple[int, int] | None:
+    at = os.environ.get(var, "").strip()
+    if not at:
+        return None
+    if not re.fullmatch(r"([01]?\d|2[0-3]):[0-5]\d", at):
+        raise SystemExit(f"{var} must be HH:MM, got {at!r}.")
+    h, m = (int(x) for x in at.split(":"))
+    return h, m
+
+
 def schedule_from_env() -> tuple[list, timezone | None]:
     """The slots and the zone they are in. RADAR_DAILY_AT is local time (TZ), the default is UTC."""
-    at = os.environ.get("RADAR_DAILY_AT", "").strip()
-    if not at:
-        return SCHEDULE, timezone.utc
-    if not re.fullmatch(r"([01]?\d|2[0-3]):[0-5]\d", at):
-        raise SystemExit(f"RADAR_DAILY_AT must be HH:MM, got {at!r}.")
-    h, m = (int(x) for x in at.split(":"))
-    return [("daily", (h, m), [])], None
+    at = _at("RADAR_DAILY_AT")
+    return ([("daily", at, [])], None) if at else (SCHEDULE, timezone.utc)
+
+
+def news_slots_from_env() -> list:
+    """RADAR_NEWS_AT: the news briefing's slot, always in local time (TZ), apart from the radar's slots."""
+    at = _at("RADAR_NEWS_AT")
+    return [("news", at, [])] if at else []
 
 
 def due(now: datetime, fired: set[tuple], slots: list = SCHEDULE) -> list[tuple[str, list[str]]]:
@@ -278,6 +298,12 @@ def radar_index(state: Path, view: str) -> str:
             "(AGPL-3.0).</small></p></body></html>")
 
 
+def news_page(md: str) -> str:
+    return ('<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            "<title>Nachrichten</title><style>body{margin:0 auto;padding:8px 16px;max-width:720px;background:#fff}</style></head>"
+            f"<body>{_report_html(md)}</body></html>")
+
+
 def handler(jobs: Jobs, token: str, view_token: str = "", byor_dir: Path | None = None):
     class Handler(BaseHTTPRequestHandler):
         def _send(self, code: int, body, content_type: str = "application/json; charset=utf-8", headers: dict | None = None) -> None:
@@ -314,6 +340,12 @@ def handler(jobs: Jobs, token: str, view_token: str = "", byor_dir: Path | None 
                 return self._file(state / "radar", parts[3])
             self._send(404, {"error": "not found"})
 
+        def _news_view(self, given: str) -> None:
+            found = news.latest(jobs.reports) if view_token and hmac.compare_digest(given.encode(), view_token.encode()) else None
+            if not found:
+                return self._send(404, {"error": "not found"})
+            self._send(200, news_page(found[1]), "text/html; charset=utf-8")
+
         def _authorized(self, query_token: str = "") -> bool:
             given = self.headers.get("Authorization", "").removeprefix("Bearer ").strip() or query_token
             if hmac.compare_digest(given.encode(), token.encode()):
@@ -328,6 +360,8 @@ def handler(jobs: Jobs, token: str, view_token: str = "", byor_dir: Path | None 
                 return self._send(200, {"ok": True})
             if len(parts) >= 2 and parts[0] == "radar" and parts[1] not in ("blips", "mark"):
                 return self._radar_view(parts)
+            if len(parts) == 2 and parts[0] == "news" and parts[1] != "latest":
+                return self._news_view(parts[1])
             if len(parts) == 2 and parts[0] == "images" and byor_dir:     # BYOR asks for its icons at the root
                 return self._file(byor_dir / techradar.SELF_HOSTED / "images", parts[1])
             if parts == ["feed.xml"]:
@@ -357,6 +391,12 @@ def handler(jobs: Jobs, token: str, view_token: str = "", byor_dir: Path | None 
                                         "page": public_url(radar_page(view_token, radar)) if view_token else None,
                                         "overview": public_url(f"/radar/{view_token}/") if view_token else None,
                                         "blips": [{k: r[k] for k in ("term", "quadrant", "ring", "status")} for r in rows]})
+            if parts == ["news", "latest"]:
+                found = news.latest(jobs.reports)
+                if not found:
+                    return self._send(404, {"error": "no news briefing yet: queue {\"command\": \"news\"}"})
+                return self._send(200, {"report": found[0], "teaser": news_render.teaser(found[0]), "markdown": found[1],
+                                        "page": public_url(f"/news/{view_token}/") if view_token else None})
             if parts == ["jobs"]:
                 return self._send(200, {"jobs": jobs.listing()})
             if len(parts) == 2 and parts[0] == "jobs":
@@ -411,6 +451,10 @@ def main() -> None:
             print(f"Schedule on: daily at {os.environ['RADAR_DAILY_AT'].strip()} {time.strftime('%Z')}.", file=sys.stderr)
         else:
             print("Schedule on: sources at 00:00, 08:00, 16:00 UTC; daily at 01:30 UTC.", file=sys.stderr)
+    news_slots = news_slots_from_env()
+    if news_slots:
+        threading.Thread(target=schedule, args=(jobs, news_slots, None), daemon=True).start()
+        print(f"News briefing daily at {os.environ['RADAR_NEWS_AT'].strip()} {time.strftime('%Z')}.", file=sys.stderr)
     view = os.environ.get("RADAR_VIEW_TOKEN", "").strip()
     if view and (len(view) < 16 or view == token):
         raise SystemExit("RADAR_VIEW_TOKEN must be 16 characters or more and differ from RADAR_API_TOKEN.")

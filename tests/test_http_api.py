@@ -145,3 +145,59 @@ def test_feed_lists_reports_newest_first_and_takes_the_token_in_the_query(api, c
     assert len(titles) == 2 and titles[0].startswith("sources") and titles[1].endswith("gridcraft, artex")
     assert "<table" in channel.findall("item")[1].findtext("description")
     assert TOKEN not in capsys.readouterr().err        # the request log must not keep the token
+
+
+def test_a_news_job_writes_its_report_beside_the_others(tmp_path):
+    argv = http_api.argv_for({"command": "news"}, tmp_path / "news-abc.md")
+    assert argv[0] == "news" and argv[argv.index("--out") + 1] == str(tmp_path / "news-abc.md")
+
+
+NEWS = {"date": "2026-12-04", "regions": {"berlin": [{"id": "a", "title": "BVG-Streik am Freitag", "summary": "S.", "outlets": 6, "links": []}],
+                                          "deutschland": [], "europa": [], "welt": []}, "developing": [], "notes": []}
+
+
+def test_news_latest_and_its_page_behind_the_view_token(tmp_path, monkeypatch):
+    import os
+    monkeypatch.setenv("RADAR_STATE", str(tmp_path / "state"))
+    monkeypatch.setenv("RADAR_PUBLIC_URL", "http://192.168.2.13:8787")
+    reports = tmp_path / "state" / "reports"
+    view = "v" * 20
+    server = ThreadingHTTPServer(("127.0.0.1", 0), http_api.handler(http_api.Jobs(reports), TOKEN, view))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        assert call(base, "/news/latest")[0] == 404
+        reports.mkdir(parents=True)
+        for name, day in (("news-old", "2026-12-03"), ("news-new", "2026-12-04")):
+            (reports / f"{name}.json").write_text(json.dumps({**NEWS, "date": day}))
+            (reports / f"{name}.md").write_text(f"# Nachrichten {day}\n\n## Berlin\n\n**BVG-Streik am Freitag** · 6 Quellen\n")
+        os.utime(reports / "news-old.json", (1_000_000_000, 1_000_000_000))
+        assert call(base, "/news/latest", token=None)[0] == 401
+        code, body = call(base, "/news/latest")
+        assert code == 200 and body["report"]["date"] == "2026-12-04" and body["markdown"].startswith("# Nachrichten 2026-12-04")
+        assert body["teaser"] == "Berlin: BVG-Streik am Freitag"
+        assert body["page"] == f"http://192.168.2.13:8787/news/{view}/"
+        with urllib.request.urlopen(f"{base}/news/{view}/") as r:
+            page = r.read().decode()
+        assert 'name="viewport"' in page and "BVG-Streik am Freitag" in page and "2026-12-04" in page
+        with pytest.raises(urllib.error.HTTPError) as wrong:
+            urllib.request.urlopen(f"{base}/news/{'x' * 20}/")
+        assert wrong.value.code == 404
+    finally:
+        server.shutdown()
+
+
+def test_news_at_adds_a_local_slot_with_or_without_daily_at(monkeypatch):
+    monkeypatch.setenv("RADAR_NEWS_AT", "05:30")
+    news = http_api.news_slots_from_env()
+    at = lambda h, m: datetime(2026, 12, 4, h, m)
+    assert http_api.due(at(5, 29), set(), news) == []
+    assert http_api.due(at(5, 31), set(), news) == [("news", [])]
+    assert http_api.schedule_from_env() == (http_api.SCHEDULE, timezone.utc)      # the radar's slots stay in UTC
+    monkeypatch.setenv("RADAR_DAILY_AT", "05:00")
+    assert http_api.schedule_from_env() == ([("daily", (5, 0), [])], None) and http_api.news_slots_from_env() == news
+    monkeypatch.delenv("RADAR_NEWS_AT")
+    assert http_api.news_slots_from_env() == []
+    monkeypatch.setenv("RADAR_NEWS_AT", "half past five")
+    with pytest.raises(SystemExit):
+        http_api.news_slots_from_env()

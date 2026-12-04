@@ -270,6 +270,16 @@ def notes(got, now: datetime, errors: list[str]) -> list[str]:
     return out
 
 
+def latest(reports: Path) -> tuple[dict, str] | None:
+    """The newest briefing in a reports folder: (its JSON, its Markdown)."""
+    files = sorted(reports.glob("news-*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
+    for f in files:
+        md = f.with_suffix(".md")
+        if md.exists():
+            return json.loads(f.read_text()), md.read_text()
+    return None
+
+
 def cli(args, cfg: dict, state: Path) -> int:
     """`python -m radar news`: writes the .md and, beside it, the .json."""
     report = run(cfg, state)
