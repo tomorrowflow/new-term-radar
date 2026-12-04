@@ -239,14 +239,14 @@ def clip(text: str, n: int = SUMMARY_CHARS) -> str:
     return cut[:end + 1] if end > n // 2 else cut.rsplit(" ", 1)[0] + " …"
 
 
-def select(stories: list[Story], stored: dict[str, memory.Stored], today: date, per_region: int,
-           soft_min_outlets: int) -> tuple[dict[str, list[Story]], list[tuple[Story, int]]]:
-    """Up to `per_region` stories a region, most outlets first, and the developing ones with their day number."""
+def select(stories: list[Story], stored: dict[str, memory.Stored], today: date,
+           per_region: int) -> tuple[dict[str, list[Story]], list[tuple[Story, int]]]:
+    """Up to `per_region` hard-news stories a region, most outlets first, and the developing ones with their day number."""
     yesterday = (today - timedelta(days=1)).isoformat()
     regions: dict[str, list[Story]] = {r: [] for r in REGIONS}
     developing, taken = [], set()
     for s in sorted(stories, key=rank):
-        if not s.hard and s.n_outlets < soft_min_outlets:
+        if not s.hard:
             continue
         prior = stored.get(s.continues) if s.continues else None
         if prior:
@@ -282,7 +282,7 @@ def run(cfg: dict, state: Path, now: datetime | None = None, get: Fetch | None =
     candidates = prerank(grouped)
     ids = {s.key: memory.new_id(today, s.title) for s in candidates}
     chosen = dedupe(classify(candidates, stored, nc["model"], today, errors), nc["model"], nc["per_region"], errors)
-    regions, developing = select(chosen, stored, today, nc["per_region"], nc["soft_min_outlets"])
+    regions, developing = select(chosen, stored, today, nc["per_region"])
 
     def entry(s: Story) -> dict:
         return {"id": s.continues or ids[s.key], "title": s.title, "summary": s.summary, "outlets": s.n_outlets, "links": links(s)}

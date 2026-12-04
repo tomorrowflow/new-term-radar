@@ -99,7 +99,7 @@ DEFAULTS = {
               "ad_terms": ["ai ppt", "claude skills", "mcp server", "claude powerpoint"]},
     "sidelights": {"names": 5, "whois_names": 2, "whois_days": 30, "products": 8, "min_volume": 50, "location_code": 2840},
     # docs/news.md: the morning briefing. Kite (Kagi News) is the backbone; the other feeds add outlets and the night.
-    "news": {"model": "claude-haiku-5-5", "window_hours": 24, "max_per_source": 30, "per_region": 5, "soft_min_outlets": 6, "keep_days": 14, "sources": [
+    "news": {"model": "claude-haiku-5-5", "window_hours": 24, "max_per_source": 30, "per_region": 5, "keep_days": 14, "sources": [
         {"name": "Kite Berlin", "format": "kite", "url": "https://news.kagi.com/germany_%7C_berlin.json", "region": "berlin"},
         {"name": "Kite Deutschland", "format": "kite", "url": "https://news.kagi.com/germany.json", "region": "deutschland"},
         {"name": "Kite Europa", "format": "kite", "url": "https://news.kagi.com/europe.json", "region": "europa"},

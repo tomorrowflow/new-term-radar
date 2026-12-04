@@ -27,15 +27,15 @@ A source that cannot be reached, or whose format changed, is left out and named 
 1. **Collect** every source in `news.sources` in parallel (30 s timeout). Headlines older than `window_hours` are dropped.
 2. **Group**. The model reads the stories and the headlines, 120 headlines a call, and puts each headline into a story, into a new story, or aside as noise (weather, adverts). A story's outlets are Kite's, plus every headline's outlet, plus the outlets in Google News' coverage lists.
 3. **Pre-rank** by the number of outlets: the top 60, and at least the top 12 of each region the feeds filed them under.
-4. **Classify**, 50 stories a call. The model gives each story its region, hard or soft, a German headline and two German sentences, and the id of the earlier story it continues, with one line on what is new. The feed's region is only a hint. A field the model gets wrong falls back to the feed's own (region, wording) with a warning on stderr.
-5. **Select**. Soft stories (sport, celebrities, TV and culture reviews, lifestyle, real-estate curiosities) stay out unless 6 or more outlets carry them. The rest are ranked by outlets; on a tie, a story with a tagesschau or DLF link wins. A story with one outlet comes in only when its region has fewer than five others.
+4. **Classify**, 25 stories a call. The model gives each story its region, hard or soft, a German headline and two German sentences, and the id of the earlier story it continues, with one line on what is new. The feed's region is only a hint. A field the model gets wrong falls back to the feed's own (region, wording) with a warning on stderr.
+5. **Select**. Soft stories (sport, celebrities, TV and culture reviews, lifestyle, real-estate curiosities) stay out, however many outlets carry them: Kite counts 20 to 110 outlets for a big story, so a cup match or a TV show would otherwise take a slot most days. The rest are ranked by outlets; on a tie, a story with a tagesschau or DLF link wins. A story with one outlet comes in only when its region has fewer than five others.
 6. **Remember** the reported stories in `state/news.db`, apart from `radar.db`. A story on its fourth day or later, and one that was in yesterday's top five with nothing new, goes to **Entwicklung**. `days` grows once a day, so running twice on one day changes nothing. Rows not seen for `keep_days` are deleted.
 7. **Report** in Markdown and JSON: `{"date", "regions": {"berlin": [...], ...}, "developing": [...], "notes": [...]}`. The footer names the failed sources and how old Kite is.
 
 ## config.json
 
 ```json
-"news": {"model": "claude-haiku-5-5", "window_hours": 24, "per_region": 5, "soft_min_outlets": 6, "keep_days": 14,
+"news": {"model": "claude-haiku-5-5", "window_hours": 24, "max_per_source": 30, "per_region": 5, "keep_days": 14,
          "sources": [{"name": "rbb24", "format": "rss", "url": "https://www.rbb24.de/aktuell/index.xml/feed=rss.xml", "region": "berlin"}]}
 ```
 

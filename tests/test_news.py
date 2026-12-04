@@ -142,7 +142,7 @@ def test_a_briefing_ranks_by_outlets_and_keeps_hard_news(news_cfg, tmp_path, mon
         assert [s["outlets"] for s in stories] == sorted((s["outlets"] for s in stories), reverse=True)
     titles = [s["title"] for r in report["regions"].values() for s in r]
     assert not any("Villa" in t for t in titles)                    # soft, 3 outlets
-    assert any("DFB-Pokal" in t for t in titles)                    # soft, but 40 outlets
+    assert not any("DFB-Pokal" in t for t in titles)                # soft, though 40 outlets carry it
     assert "news.google.com" not in md and "news.google.com" not in json.dumps(report)
     for s in (s for r in report["regions"].values() for s in r):
         public = [x["outlet"] in sources.PUBLIC for x in s["links"]]
