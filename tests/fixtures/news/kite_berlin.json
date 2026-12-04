@@ -1,0 +1,276 @@
+{
+ "category": "Germany | Berlin",
+ "timestamp": 1796291727,
+ "clusters": [
+  {
+   "cluster_number": 1,
+   "unique_domains": 3,
+   "twin_of": null,
+   "category": "Immobilien",
+   "title": "Dahlemer Villa ist mit 19,8 Millionen Euro Berlins teuerste Immobilie",
+   "short_summary": "Eine Villa in Berlin-Dahlem war laut einer Auswertung des Immobilienportals Immowelt 2026 die teuerste Immobilie der Hauptstadt. Das 2002 errichtete Haus kostet 19,8 Millionen Euro, bietet 20 Zimmer auf rund 1.170 Quadratmetern und ist von einem etwa 3.000 Quadratmeter großen Garten umgeben [rbb24.de#1][tagesspiegel.de#1].\n\nBundesweit belegt das Anwesen den fünften Platz. Unter den zehn teuersten Immobilien sind drei Berliner Häuser; keines davon liegt auf einem der ersten drei Plätze [rbb24.de#1].",
+   "domains": [
+    {
+     "name": "rbb24.de"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "maz-online.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Villa in Dahlem war Berlins teuerste Immobilie 2026",
+     "link": "https://www.rbb24.de/wirtschaft/beitrag/2026/12/berlin-immobilie-dahlem-villa-ranking-preise.html",
+     "domain": "rbb24.de",
+     "date": "2026-12-02T19:34:25+00:00"
+    },
+    {
+     "title": "Wie aus „Bridgerton“: Diese Berliner Villa zählt zu den teuersten Häusern Deutschlands",
+     "link": "https://www.tagesspiegel.de/berlin/wie-aus-bridgerton-diese-berliner-villa-zahlt-zu-den-teuersten-hausern-deutschlands-16358480.html",
+     "domain": "tagesspiegel.de",
+     "date": "2026-12-02T17:26:08+00:00"
+    },
+    {
+     "title": "Stadtvilla für 599.000 Euro: Historisches Gebäude in Nauen zu verkaufen",
+     "link": "https://www.maz-online.de/lokales/havelland/nauen/stadtvilla-fuer-599-000-euro-historisches-gebaeude-in-nauen-zu-verkaufen-LFQH47AZNRAWNKPQXXC4UT7R6Q.html",
+     "domain": "maz-online.de",
+     "date": "2026-12-02T17:03:00+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 2,
+   "unique_domains": 4,
+   "twin_of": null,
+   "category": "Arbeitskampf",
+   "title": "Berliner Charité bietet 6.000 Beschäftigten Einzelverträge im Tarifstreit an",
+   "short_summary": "Die Berliner Charité bietet rund 6.000 Beschäftigten im Pflege- und Gesundheitsbereich Einzelverträge mit Regelungen für die Zeit ab Januar 2027 an. Die Tarifverhandlungen mit der Gewerkschaft ver.di sind festgefahren; das Angebot entspricht nach Klinikangaben dem letzten Vorschlag der Charité. Ver.di rät dringend von einer Unterschrift ab und hält den bisherigen, zum Jahresende gekündigten Entlastungstarifvertrag weiterhin für gültig [kma-online.de#1][rbb24.de#1].\n\nDie Charité begründet den Schritt mit veränderten Finanzierungsbedingungen durch die Krankenhausreform und einer ab 2027 auf 50 Prozent begrenzten Refinanzierung von Tarifsteigerungen [charite.de#1]. Ver.di setzt den Streik am 3. und 4. Dezember fort; neue Gespräche sind für den 4. und 7. Dezember angesetzt [kma-online.de#1].",
+   "domains": [
+    {
+     "name": "berliner-zeitung.de"
+    },
+    {
+     "name": "rbb24.de"
+    },
+    {
+     "name": "charite.de"
+    },
+    {
+     "name": "kma-online.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Tarifstreit an Berliner Charité spitzt sich zu",
+     "link": "https://www.rbb24.de/wirtschaft/beitrag/2026/12/berlin-charite-verdi-pflege-kraefte-entlastung-tarif-streit-streik.html",
+     "domain": "rbb24.de",
+     "date": "2026-12-02T11:40:03+00:00"
+    },
+    {
+     "title": "Tarifkonflikt: Charité macht Mitarbeitenden persönliches Angebot",
+     "link": "https://www.charite.de/service/pressemitteilung/artikel/detail/tarifkonflikt_charite_macht_mitarbeitenden_persoenliches_angebot/",
+     "domain": "charite.de",
+     "date": "2026-12-02T08:00:00+00:00"
+    },
+    {
+     "title": "Charité im Tarifstreit mit Verdi: Entlastung jetzt per Einzelvertrag",
+     "link": "https://www.berliner-zeitung.de/article/charite-im-tarifstreit-mit-verdi-entlastung-jetzt-per-einzelvertrag-10657690",
+     "domain": "berliner-zeitung.de",
+     "date": "2026-12-02T10:07:56+00:00"
+    },
+    {
+     "title": "Pflege-Tarifkonflikt: Diese persönlichen Angebote der Charité sind für Verdi „vergiftet“",
+     "link": "https://www.kma-online.de/aktuelles/pflege/detail/charite-macht-im-tarifkonflikt-persoenliche-angebote-56618",
+     "domain": "kma-online.de",
+     "date": "2026-12-02T14:35:00+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 3,
+   "unique_domains": 8,
+   "twin_of": null,
+   "category": "Weihnachtsmärkte",
+   "title": "Städtebund warnt vor mehr Weihnachtsmarkt-Absagen wegen steigender Sicherheitskosten",
+   "short_summary": "Der Deutsche Städte- und Gemeindebund warnt, dass steigende Sicherheitskosten in den kommenden Jahren zu mehr Absagen von Weihnachtsmärkten führen könnten. Hauptgeschäftsführer André Berghegger zufolge sind die Anforderungen an Personal und Infrastruktur gestiegen. Wegen ihrer angespannten Haushalte könnten Kommunen die Märkte nur in Ausnahmefällen bezuschussen. Er fordert Bund und Länder auf, die Kommunen bei den Sicherheitsmaßnahmen zu unterstützen [tagesspiegel.de#1][zeit.de#1].\n\nPolen rief seine Bürger zu besonderer Vorsicht auf deutschen Weihnachtsmärkten auf. Drei Bundesbehörden konnten der Berliner Zeitung nicht erklären, warum Warschau die Warnung ausgesprochen hatte; dem Bericht zufolge sahen sie keine konkrete Gefahr [berliner-zeitung.de#1]. Das Bundesamt für Verfassungsschutz beschrieb die Gefährdungslage zugleich als abstrakt hoch [kn-online.de#1]. In Trier wurde der Weihnachtsmarkt am Montag wegen einer Gefährdungslage geräumt; ein 22-Jähriger wurde festgenommen [bb.lv#1].",
+   "domains": [
+    {
+     "name": "nius.de"
+    },
+    {
+     "name": "bb.lv"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "onetz.de"
+    },
+    {
+     "name": "kn-online.de"
+    },
+    {
+     "name": "zeit.de"
+    },
+    {
+     "name": "berliner-zeitung.de"
+    },
+    {
+     "name": "maz-online.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Sicherheit auf Weihnachtsmärkten: Wie groß ist die Terror-Gefahr in Deutschland wirklich?",
+     "link": "https://www.maz-online.de/politik/sicherheit-auf-weihnachtsmaerkten-wie-gross-ist-die-terror-gefahr-in-deutschland-wirklich-EA4CF626N5EA7MFU6EHMZWD554.html",
+     "domain": "maz-online.de",
+     "date": "2026-12-02T23:01:00+00:00"
+    },
+    {
+     "title": "Polen warnt vor deutschen Weihnachtsmärkten – und die Bundesregierung weiß nicht, warum",
+     "link": "https://www.berliner-zeitung.de/article/polen-warnt-vor-deutschen-weihnachtsmaerkten-und-die-bundesregierung-weiss-nicht-warum-10656089",
+     "domain": "berliner-zeitung.de",
+     "date": "2026-12-02T10:55:34+00:00"
+    },
+    {
+     "title": "Sicherheit: Städtebund befürchtet mehr Absagen von Weihnachtsmärkten",
+     "link": "https://www.tagesspiegel.de/gesellschaft/panorama/dpa-sicherheit-stadtebund-befurchtet-mehr-absagen-von-weihnachtsmarkten-16359744.html",
+     "domain": "tagesspiegel.de",
+     "date": "2026-12-02T23:11:50+00:00"
+    },
+    {
+     "title": "Weihnachtsmärkte: Städtebund warnt vor häufigeren Absagen von Weihnachtsmärkten",
+     "link": "https://www.zeit.de/gesellschaft/zeitgeschehen/2026-12/weihnachtsmaerkte-absagen-sicherheit-kosten",
+     "domain": "zeit.de",
+     "date": "2026-12-03T00:48:09+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 4,
+   "unique_domains": 4,
+   "twin_of": null,
+   "category": "Koalitionsbildung",
+   "title": "Mehrheit der Berliner SPD-Anhänger bevorzugt Koalition mit der CDU",
+   "short_summary": "Eine Mehrheit der Berliner SPD-Anhänger würde lieber in einem CDU-geführten Senat regieren als im derzeit verhandelten Bündnis aus SPD, Grünen und Linken. Im BerlinTrend von Infratest dimap sprechen sich 52 Prozent für die Koalition mit der CDU aus, 39 Prozent für Rot-Grün-Rot [rbb24.de#2][morgenpost.de#1].\n\nDie SPD will ihre Mitglieder vom 4. bis 19. Januar 2027 digital abstimmen lassen; auch Grüne und Linke planen Abstimmungen. Stimmen alle drei Parteien zu, könnte die Linken-Politikerin Elif Eralp am 21. Januar zur Regierenden Bürgermeisterin gewählt werden [rbb24.de#2][morgenpost.de#1].",
+   "domains": [
+    {
+     "name": "stern.de"
+    },
+    {
+     "name": "rbb24.de"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "morgenpost.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "BerlinTrend - die Analyse: Jetzt geht die Gefahr für Rot-Grün-Rot von der SPD aus",
+     "link": "https://www.rbb24.de/politik/beitrag/2026/12/berlin-trend-dezember-analyse.html",
+     "domain": "rbb24.de",
+     "date": "2026-12-02T19:39:27+00:00"
+    },
+    {
+     "title": "BerlinTrend: Mehrheit der SPD-Anhänger will lieber mit CDU regieren",
+     "link": "https://www.rbb24.de/politik/beitrag/2026/12/berlin-trend-umfrage-sonnstagsfrage-mehrheit-spd-cdu-regierung.html",
+     "domain": "rbb24.de",
+     "date": "2026-12-02T17:28:00+00:00"
+    },
+    {
+     "title": "Wechsel deutet sich an: Diese Politikerinnen sollen die Grünen-Fraktionsspitze übernehmen",
+     "link": "https://www.tagesspiegel.de/checkpoint/wechsel-deutet-sich-an-diese-politikerinnen-sollen-die-grunen-fraktionsspitze-ubernehmen-16359862.html",
+     "domain": "tagesspiegel.de",
+     "date": "2026-12-03T05:09:49+00:00"
+    },
+    {
+     "title": "Koalition mit SPD: Gensch: Zusammenarbeit „ruckelt und zuckelt“ auch mal",
+     "link": "https://www.stern.de/gesellschaft/regional/rheinland-pfalz-saarland/koalition-mit-spd--gensch--zusammenarbeit--ruckelt-und-zuckelt--auch-mal-38644374.html",
+     "domain": "stern.de",
+     "date": "2026-12-03T02:30:08+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 5,
+   "unique_domains": 13,
+   "twin_of": null,
+   "category": "Ukraine-Diplomatie",
+   "title": "Merkel fordert stärkere EU-Diplomatie im Ukrainekrieg neben militärischer Hilfe",
+   "short_summary": "Altbundeskanzlerin Angela Merkel (CDU) hat eine stärkere diplomatische Rolle der Europäischen Union (EU) bei den Bemühungen um ein Ende des russischen Angriffskriegs gegen die Ukraine gefordert. Bei einer Veranstaltung des Tagesspiegels im Deutschen Theater in Berlin sagte sie am Mittwochabend, dem 2. Dezember, Europa solle die Gespräche nicht allein den USA überlassen. Merkel nannte es befremdlich, dass bislang nur die US-Sondergesandten Jared Kushner und Steve Witkoff direkt mit dem russischen Präsidenten Wladimir Putin sprächen [tagesspiegel.de#1][tagesspiegel.de#4][dw.com#1].\n\nMerkel betonte, Diplomatie müsse die militärische Unterstützung der Ukraine und die Abschreckung ergänzen, nicht ersetzen. Sie begrüßte das jüngste Treffen von Bundesaußenminister Johann Wadephul mit seinem russischen Amtskollegen Sergej Lawrow. Diplomatische Fortschritte erforderten Geduld; nicht jedes Gespräch müsse sofort Ergebnisse bringen [tagesspiegel.de#1][tagesspiegel.de#3][bb.lv#1].",
+   "domains": [
+    {
+     "name": "handelsblatt.com"
+    },
+    {
+     "name": "topics.gr"
+    },
+    {
+     "name": "ta3.com"
+    },
+    {
+     "name": "dw.com"
+    },
+    {
+     "name": "protothema.gr"
+    },
+    {
+     "name": "tass.com"
+    },
+    {
+     "name": "t-online.de"
+    },
+    {
+     "name": "delfi.lv"
+    },
+    {
+     "name": "bb.lv"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "augsburger-allgemeine.de"
+    },
+    {
+     "name": "in.gr"
+    },
+    {
+     "name": "maz-online.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Merkel zu Gast beim Tagesspiegel-„Hauptstadtgespräch“: Altkanzlerin fordert mehr Diplomatie zur Beendigung des Ukraine-Kriegs",
+     "link": "https://www.tagesspiegel.de/politik/merkel-zu-gast-beim-tagesspiegel-hauptstadtgesprach-altkanzlerin-fordert-mehr-diplomatie-zur-beendigung-des-ukraine-kriegs-16359585.html",
+     "domain": "tagesspiegel.de",
+     "date": "2026-12-02T20:55:30+00:00"
+    },
+    {
+     "title": "„Ich vermisse nichts“: Die wichtigsten Aussagen von Altkanzlerin Merkel beim „Tagesspiegel-Hauptstadtgespräch“",
+     "link": "https://www.tagesspiegel.de/politik/wohin-steuert-deutschland-angela-merkel-beim-tagesspiegel-hauptstadtgesprach--hier-ab-1930-uhr-im-livestream-16358962.html",
+     "domain": "tagesspiegel.de",
+     "date": "2026-12-02T18:12:28+00:00"
+    },
+    {
+     "title": "Zwischen Farbeimern, Schnitzeln und Appellen an Schwarz-Rot: Merkel „will einfach, dass die abliefern”",
+     "link": "https://www.tagesspiegel.de/politik/zwischen-farbeimern-schnitzeln-und-diplomatiewunsch-merkel-will-einfach-dass-die-abliefern-16359672.html",
+     "domain": "tagesspiegel.de",
+     "date": "2026-12-02T21:56:00+00:00"
+    },
+    {
+     "title": "Was die Ex-Kanzlerin Angela Merz ihrem Nachfolger Friedrich Merz beim Regieren rät",
+     "link": "https://www.maz-online.de/politik/was-die-ex-kanzlerin-angela-merz-ihrem-nachfolger-friedrich-merz-beim-regieren-raet-7GS3ATA7RRCE7O45RKWQRY5UZI.html",
+     "domain": "maz-online.de",
+     "date": "2026-12-02T23:26:13+00:00"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,513 @@
+{
+ "category": "Germany",
+ "timestamp": 1796292155,
+ "clusters": [
+  {
+   "cluster_number": 1,
+   "unique_domains": 24,
+   "twin_of": null,
+   "category": "Landespolitik",
+   "title": "Merkel warnt CDU vor Wahl Siegmunds zum Ministerpräsidenten in Sachsen-Anhalt",
+   "short_summary": "Altkanzlerin Angela Merkel hat die CDU davor gewarnt, dem AfD-Politiker Ulrich Siegmund bei der Ministerpräsidentenwahl in Sachsen-Anhalt ins Amt zu verhelfen. „Es ist ein Einschnitt, wenn das passiert“, sagte sie bei einer Veranstaltung des Tagesspiegels in Berlin. Siegmund will am 8. Dezember im Magdeburger Landtag antreten; die Alternative für Deutschland (AfD) verfügt dort über 39 von 83 Sitzen und braucht in den ersten beiden Wahlgängen 42 Stimmen. Der Verfassungsschutz Sachsen-Anhalt stuft den Landesverband als gesichert rechtsextremistisch ein [spiegel.de#1][deutschlandfunk.de#1][fr.de#1].\n\nDas Bündnis Sahra Wagenknecht (BSW) hat angekündigt, sich zu enthalten. Scheitern zwei Wahlgänge, kann der Landtag über eine vorzeitige Beendigung der Wahlperiode abstimmen. Kommt es anschließend zu einem dritten Wahlgang, genügt die einfache Mehrheit der abgegebenen Stimmen. Das BSW könnte mit Enthaltungen eine Wahl Siegmunds erleichtern. Die CDU-Fraktion ringt noch um ihr Vorgehen; eine gemeinsame Gegenkandidatur von CDU, Sozialdemokratischer Partei Deutschlands (SPD), Grünen und Linken ist weiter im Gespräch [handelsblatt.com#2][taz.de#1][zeit.de#2].\n\nMerkel forderte die Parteien der Mitte zugleich auf, ein glaubwürdiges Wohlstands- und Sicherheitsversprechen zu entwickeln. Sie wünsche sich, dass die Bundesregierung die Probleme des Landes möglichst gut löse, und brauche nicht viel „Geräusche“ darüber, wie schwer das sei. Der geschäftsführende Ministerpräsident Sven Schulze (CDU) sagte, seine Staatskanzlei bereite eine geordnete Amtsübergabe vor. Sollte Siegmund gewählt werden, soll die neue Regierung dem Landtag noch am selben Tag vorgestellt werden [handelsblatt.com#1][zeit.de#2][berliner-zeitung.de#1].",
+   "domains": [
+    {
+     "name": "fr.de"
+    },
+    {
+     "name": "dubisthalle.de"
+    },
+    {
+     "name": "n-tv.de"
+    },
+    {
+     "name": "diepresse.com"
+    },
+    {
+     "name": "zeit.de"
+    },
+    {
+     "name": "faz.net"
+    },
+    {
+     "name": "sueddeutsche.de"
+    },
+    {
+     "name": "onetz.de"
+    },
+    {
+     "name": "berliner-zeitung.de"
+    },
+    {
+     "name": "spiegel.de"
+    },
+    {
+     "name": "handelsblatt.com"
+    },
+    {
+     "name": "deutschlandfunk.de"
+    },
+    {
+     "name": "t-online.de"
+    },
+    {
+     "name": "nius.de"
+    },
+    {
+     "name": "ndr.de"
+    },
+    {
+     "name": "kreiszeitung.de"
+    },
+    {
+     "name": "bluewin.ch"
+    },
+    {
+     "name": "kleinezeitung.at"
+    },
+    {
+     "name": "kurier.de"
+    },
+    {
+     "name": "stern.de"
+    },
+    {
+     "name": "taz.de"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "morgenpost.de"
+    },
+    {
+     "name": "welt.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Berlin - Merkel warnt vor Wahl des AfD-Politikers Siegmund zum Ministerpräsidenten in Sachsen-Anhalt",
+     "link": "https://www.deutschlandfunk.de/merkel-warnt-vor-wahl-des-afd-politikers-siegmund-zum-ministerpraesidenten-in-sachsen-anhalt-100.html",
+     "domain": "deutschlandfunk.de",
+     "date": "2026-12-03T06:56:22+00:00"
+    },
+    {
+     "title": "Medienbericht - Ex-CDU-Politiker Kurth soll Finanzminister in einer möglichen AfD-geführten Landesregierung in Sachsen-Anhalt werden",
+     "link": "https://www.deutschlandfunk.de/ex-cdu-politiker-kurth-soll-finanzminister-in-einer-moeglichen-afd-gefuehrten-landesregierung-in-sac-104.html",
+     "domain": "deutschlandfunk.de",
+     "date": "2026-12-03T06:56:22+00:00"
+    },
+    {
+     "title": "Ehemalige Bundeskanzlerin: Merkel warnt vor Wahl von Ulrich Siegmund zum Ministerpräsidenten",
+     "link": "https://www.zeit.de/politik/deutschland/2026-12/angela-merkel-afd-ulrich-siegmund-sachsen-anhalt-cdu",
+     "domain": "zeit.de",
+     "date": "2026-12-02T23:45:17+00:00"
+    },
+    {
+     "title": "Sachsen-Anhalt: Angela Merkel warnt vor Wahl von AfD-Politiker Ulrich Siegmund",
+     "link": "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-angela-merkel-warnt-vor-wahl-von-afd-politiker-ulrich-siegmund-a-175eb7df-32df-418f-90df-2a685f493107#ref=rss",
+     "domain": "spiegel.de",
+     "date": "2026-12-03T00:31:00+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 4,
+   "unique_domains": 40,
+   "twin_of": null,
+   "category": "Dfb-Pokal",
+   "title": "Frankfurt wirft Dortmund mit 5:2 aus dem DFB-Pokal",
+   "short_summary": "Eintracht Frankfurt hat Borussia Dortmund am Mittwoch im Achtelfinale des DFB-Pokals mit 5:2 besiegt und den Bundesliga-Spitzenreiter aus dem Wettbewerb geworfen. Eintracht-Stürmer Younes Ebnoutalib erzielte drei Tore; Jonathan Burkardt traf per Elfmeter, Farès Chaïbi in der Nachspielzeit. Dortmund, das am Wochenende bereits gegen Bayer Leverkusen verloren hatte, verlor damit die erste Titelchance der Saison [faz.net#1][zdfheute.de#1][sueddeutsche.de#1].\n\nNach Burkardts Führung glich Fábio Silva kurz nach der Pause aus. Frankfurt ging durch Ebnoutalib erneut in Führung, ehe Felix Nmecha in der 86. Minute auf 2:3 verkürzte. Chaïbi und Ebnoutalib machten den Sieg in der Nachspielzeit klar. Eintracht-Torhüter Noah Atubolu hatte zuvor mehrere Dortmunder Großchancen vereitelt [faz.net#1][tagesspiegel.de#2].\n\nNeben Frankfurt erreichten RB Leipzig, der SC Freiburg und der FC Augsburg das Viertelfinale. Zusammen mit Bayern München, dem VfB Stuttgart sowie den Zweitligisten Darmstadt 98 und Holstein Kiel stehen damit alle acht Teilnehmer fest. Die Auslosung findet am 13. Dezember statt, die Viertelfinalspiele folgen im Februar [fr.de#2][tagesspiegel.de#3].",
+   "domains": [
+    {
+     "name": "dan.co.me"
+    },
+    {
+     "name": "fr.de"
+    },
+    {
+     "name": "slobodnadalmacija.hr"
+    },
+    {
+     "name": "yahoo.com"
+    },
+    {
+     "name": "fotbolti.net"
+    },
+    {
+     "name": "sporza.be"
+    },
+    {
+     "name": "osthessen-news.de"
+    },
+    {
+     "name": "zeit.de"
+    },
+    {
+     "name": "24chasa.bg"
+    },
+    {
+     "name": "rts.ch"
+    },
+    {
+     "name": "aawsat.com"
+    },
+    {
+     "name": "faz.net"
+    },
+    {
+     "name": "sport1.de"
+    },
+    {
+     "name": "sita.sk"
+    },
+    {
+     "name": "echo-online.de"
+    },
+    {
+     "name": "sueddeutsche.de"
+    },
+    {
+     "name": "lequipe.fr"
+    },
+    {
+     "name": "popticular.com"
+    },
+    {
+     "name": "computerbild.de"
+    },
+    {
+     "name": "fearthewall.com"
+    },
+    {
+     "name": "dawn.com"
+    },
+    {
+     "name": "spiegel.de"
+    },
+    {
+     "name": "deutschlandfunk.de"
+    },
+    {
+     "name": "braunschweiger-zeitung.de"
+    },
+    {
+     "name": "newsit.gr"
+    },
+    {
+     "name": "zdfheute.de"
+    },
+    {
+     "name": "krone.at"
+    },
+    {
+     "name": "orf.at"
+    },
+    {
+     "name": "jutarnji.hr"
+    },
+    {
+     "name": "bluewin.ch"
+    },
+    {
+     "name": "rnd.de"
+    },
+    {
+     "name": "srf.ch"
+    },
+    {
+     "name": "tanea.gr"
+    },
+    {
+     "name": "vg.no"
+    },
+    {
+     "name": "koha.net"
+    },
+    {
+     "name": "derstandard.at"
+    },
+    {
+     "name": "sportnet.hr"
+    },
+    {
+     "name": "digisport.ro"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "kreiszeitung.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Fußball - Frankfurt, Augsburg, Leipzig und Freiburg ziehen ins Viertelfinale des DFB-Pokals ein",
+     "link": "https://www.deutschlandfunk.de/frankfurt-augsburg-leipzig-und-freiburg-ziehen-ins-viertelfinale-des-dfb-pokals-ein-106.html",
+     "domain": "deutschlandfunk.de",
+     "date": "2026-12-03T06:56:22+00:00"
+    },
+    {
+     "title": "DFB-Pokal: Eintracht Frankfurt nach Sieg über Borussia Dortmund im Viertelfinale, Dreierpack Younes Ebnoutalib",
+     "link": "https://www.spiegel.de/sport/fussball/dfb-pokal-eintracht-frankfurt-nach-sieg-ueber-borussia-dortmund-im-viertelfinale-dreierpack-younes-ebnoutalib-a-97660572-fdf3-4b08-8656-4502230fc41f#ref=rss",
+     "domain": "spiegel.de",
+     "date": "2026-12-02T23:07:00+00:00"
+    },
+    {
+     "title": "5:2 gegen Dortmund: Eintracht Frankfurt nach spektakulärem Sieg im Pokal-Viertelfinale",
+     "link": "https://www.faz.net/aktuell/sport/fussball/dfb-pokal-eintracht-frankfurt-schlaegt-borussia-dortmund-mit-5-2-201712059.html",
+     "domain": "faz.net",
+     "date": "2026-12-02T21:48:14+00:00"
+    },
+    {
+     "title": "DFB-Pokal: BVB scheitert in Frankfurt – Leipzig gewinnt Neun-Tore-Spektakel",
+     "link": "https://www.rnd.de/sport/dfb-pokal-bvb-scheitert-in-frankfurt-leipzig-gewinnt-neun-tore-spektakel-6FZNJAXDUFDF3GASON2BVALLMQ.html",
+     "domain": "rnd.de",
+     "date": "2026-12-02T22:31:35+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 6,
+   "unique_domains": 33,
+   "twin_of": {
+    "main_category": "World",
+    "main_cluster_number": 3
+   },
+   "category": "Nato-Politik",
+   "title": "Deutschland sagt Ukraine 33 Millionen Euro zu und bleibt bei Abschüssen über der Ukraine zurückhaltend",
+   "short_summary": "Deutschland unterstützt die Ukraine mit weiteren 33 Millionen Euro. Das Geld ist für die Drohnenabwehr, die medizinische Versorgung Verwundeter und die Winterausrüstung der ukrainischen Streitkräfte vorgesehen [zdg.md#1]. Bei einem Drohnenangriff wurde die deutsche Botschaft in Kyjiw beschädigt. Fensterscheiben zerbarsten; Verletzte gab es nicht, da sich die Beschäftigten in Schutzräumen aufhielten [bbc.co.uk#1][taz.de#1].\n\nBeim Treffen der NATO-Außenminister in Brüssel am 2. Dezember äußerte sich Außenminister Johann Wadephul skeptisch zu Abschüssen russischer Raketen und Drohnen über der Ukraine. Die Minister konnten sich nicht darauf einigen, solche Flugkörper dort abzufangen, bevor sie NATO-Gebiet erreichen. Wadephul verwies auf die Aufgabe, das Bündnisgebiet zu verteidigen. Im Bündnis gab es zudem Bedenken wegen einer möglichen direkten militärischen Konfrontation mit Russland [tagesschau.de#1][taz.de#1].\n\nDie NATO prüft nach Angaben von Generalsekretär Mark Rutte, welche zusätzlichen Kräfte und Fähigkeiten sie zur Verteidigung der Ostflanke benötigt. Rutte verwies zudem auf knappe Bestände moderner Patriot-Abfangraketen [t-online.de#1][tagesschau.de#1].",
+   "domains": [
+    {
+     "name": "rapporteur.com"
+    },
+    {
+     "name": "sky.it"
+    },
+    {
+     "name": "evrensel.net"
+    },
+    {
+     "name": "n-tv.de"
+    },
+    {
+     "name": "diepresse.com"
+    },
+    {
+     "name": "zeit.de"
+    },
+    {
+     "name": "sverigesradio.se"
+    },
+    {
+     "name": "faz.net"
+    },
+    {
+     "name": "phoenix.de"
+    },
+    {
+     "name": "thenews.com.pk"
+    },
+    {
+     "name": "bernardinai.lt"
+    },
+    {
+     "name": "zdg.md"
+    },
+    {
+     "name": "handelsblatt.com"
+    },
+    {
+     "name": "euronews.com"
+    },
+    {
+     "name": "washingtonpost.com"
+    },
+    {
+     "name": "t-online.de"
+    },
+    {
+     "name": "vg.hu"
+    },
+    {
+     "name": "rtp.pt"
+    },
+    {
+     "name": "mbn.co.kr"
+    },
+    {
+     "name": "tagesschau.de"
+    },
+    {
+     "name": "zdfheute.de"
+    },
+    {
+     "name": "kleinezeitung.at"
+    },
+    {
+     "name": "theguardian.com"
+    },
+    {
+     "name": "republika.mk"
+    },
+    {
+     "name": "taz.de"
+    },
+    {
+     "name": "rferl.org"
+    },
+    {
+     "name": "ft.com"
+    },
+    {
+     "name": "dhakatribune.com"
+    },
+    {
+     "name": "ess.fi"
+    },
+    {
+     "name": "cbsnews.com"
+    },
+    {
+     "name": "bbc.co.uk"
+    },
+    {
+     "name": "kreiszeitung.de"
+    },
+    {
+     "name": "lsm.lv"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Abschuss russischer Raketen entzweit NATO-Staaten",
+     "link": "https://www.tagesschau.de/ausland/europa/nato-aussenministertreffen-106.html",
+     "domain": "tagesschau.de",
+     "date": "2026-12-02T19:44:13+00:00"
+    },
+    {
+     "title": "NATO-Außenminister zeigen zu Gipfelbeginn Geschlossenheit",
+     "link": "https://www.tagesschau.de/ausland/europa/nato-aussenminister-106.html",
+     "domain": "tagesschau.de",
+     "date": "2026-12-02T13:02:51+00:00"
+    },
+    {
+     "title": "Treffen der Nato-Außenminister: Rubio warnt vor Ausweitung des Ukrainekriegs",
+     "link": "https://taz.de/Treffen-der-Nato-Aussenminister/!6235207/",
+     "domain": "taz.de",
+     "date": "2026-12-02T17:25:00+00:00"
+    },
+    {
+     "title": "Ministertreffen: Soll die NATO russische Raketen schon über der Ukraine abschießen?",
+     "link": "https://www.faz.net/aktuell/politik/ukraine/nato-streit-soll-die-allianz-russische-raketen-ueber-der-ukraine-abschiessen-201736902.html",
+     "domain": "faz.net",
+     "date": "2026-12-02T14:52:18+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 8,
+   "unique_domains": 7,
+   "twin_of": null,
+   "category": "Parteienrecht",
+   "title": "Berliner Gericht erklärt Satzungsreform der Grünen vor Parteitag für unwirksam",
+   "short_summary": "Das Landgericht Berlin hat am Mittwoch die im Sommer per Urabstimmung beschlossene Satzungsreform der Grünen für unwirksam erklärt. Nach Ansicht des Gerichts verlangt das Parteiengesetz, dass ein Parteitag über Satzungsänderungen entscheidet; nur dort sei der persönliche Austausch in Rede und Gegenrede gewährleistet [taz.de#1][n-tv.de#1]. Der Bundesparteitag beginnt am Freitag in Berlin. Die Partei hat ihn bereits nach den neuen Regeln vorbereitet. Das Gericht verpflichtete die Parteiführung, elf Anträge der klagenden Mitglieder zuzulassen, die an der höheren Unterstützungshürde gescheitert waren [welt.de#1][taz.de#1].\n\nDie Entscheidung verpflichtet die Grünen nicht, sämtliche Anträge anderer Mitglieder zu berücksichtigen, die wegen der neuen Quoren abgelehnt wurden. Die Parteizentrale erklärte, sie werde bei der Zulassung von Anträgen dem Beschluss folgen und prüfe zugleich Rechtsmittel. Der Parteitag könne weiterhin ordnungsgemäß stattfinden [deutschlandfunk.de#1][n-tv.de#1]. Die Parteispitze wollte die Reform beim Parteitag zusätzlich von den Delegierten bestätigen lassen; nach dem Gerichtsbeschluss ist offen, wie sie dabei vorgeht [taz.de#1][nius.de#1].",
+   "domains": [
+    {
+     "name": "handelsblatt.com"
+    },
+    {
+     "name": "deutschlandfunk.de"
+    },
+    {
+     "name": "nius.de"
+    },
+    {
+     "name": "taz.de"
+    },
+    {
+     "name": "n-tv.de"
+    },
+    {
+     "name": "welt.de"
+    },
+    {
+     "name": "rnd.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Berlin - Kurz vor dem Bundesparteitag: Gericht kippt beschlossenen Satzungsreform der Grünen",
+     "link": "https://www.deutschlandfunk.de/kurz-vor-dem-bundesparteitag-gericht-kippt-beschlossenen-satzungsreform-der-gruenen-100.html",
+     "domain": "deutschlandfunk.de",
+     "date": "2026-12-03T06:56:22+00:00"
+    },
+    {
+     "title": "Wegen Änderung der Parteisatzung: Landgericht macht Grünen-Spitze eine harte Ansage",
+     "link": "https://taz.de/Wegen-Aenderung-der-Parteisatzung/!6235604/",
+     "domain": "taz.de",
+     "date": "2026-12-02T17:48:00+00:00"
+    },
+    {
+     "title": "Aufruhr vor Bundesparteitag: Linke Grünen-Mitglieder siegen vor Gericht gegen Parteiführung",
+     "link": "https://www.n-tv.de/politik/Linke-Gruenen-Mitglieder-siegen-vor-Gericht-gegen-Parteifuehrung-id31604278.html",
+     "domain": "n-tv.de",
+     "date": "2026-12-02T19:52:14+00:00"
+    },
+    {
+     "title": "Urteil in Berlin: Gericht kippt Grünen-Satzung – Bundesvorstand droht Zwangsgeld",
+     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPT3ZhajBhTlZ4a2NYZDFncGVjblU0R0QzaS1Gay1uNDVuWVBOSE1FaWVLY040WTNVR3AwTV9BQ0Y5RC1oa0p5bW1vTjFyVXNrWGtzZEVCbVhzTUl5bmlFRjdJc3R6eVUxUTlKYTRUVXMwN1p6a19SVEpkSkZZcHpsYzVNYmQ0M2FxS0wzbGIweTY4cjhUZnFncy1nM1pMbmo0OUtSYVRWRm43SHBCaWV5YUpoUFpXVmFFZmw4ZzdGRm9CaWxKenE3VEFYQ2l1cGx0bFZEcE1MU25GajRRR0tqV2FIWGQzOHZIVHJz",
+     "domain": "welt.de",
+     "date": "2026-12-02T16:15:33+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 12,
+   "unique_domains": 4,
+   "twin_of": null,
+   "category": "Schusswaffenkriminalität",
+   "title": "Polizei nimmt nach Schüssen auf 20-Jährigen in Tegel Verdächtigen fest",
+   "short_summary": "Nach den Schüssen auf einen 20-Jährigen nahe dem S-Bahnhof Berlin-Tegel hat die Polizei einen Tatverdächtigen festgenommen. Der 20-Jährige war am Donnerstag gegen 3.40 Uhr in der Buddestraße am Gesäß getroffen worden. Nach Polizeiangaben schwebte er nicht in Lebensgefahr und trug eine ballistische Schutzweste. Er ist wegen Schusswaffenkriminalität polizeibekannt; gegen ihn lag ein Haftbefehl vor [morgenpost.de#2][tagesspiegel.de#1][spiegel.de#1].\n\nDie Polizei überwacht den Verletzten im Krankenhaus. Anschließend soll er in Untersuchungshaft kommen. Die Ermittlungen übernahm die Spezialeinheit „Ferrum“ des Landeskriminalamts. Zunächst war noch unklar, ob wegen gefährlicher Körperverletzung oder eines versuchten Tötungsdelikts ermittelt wird [tagesspiegel.de#1].",
+   "domains": [
+    {
+     "name": "spiegel.de"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "morgenpost.de"
+    },
+    {
+     "name": "nius.de"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Gegen ihn lag ein Haftbefehl vor: Polizeibekannter 20-Jähriger in Berlin-Tegel angeschossen",
+     "link": "https://www.tagesspiegel.de/berlin/dpa-verletzter-ist-selbst-wegen-schusswaffenkriminalitat-polizeibekannt-16359945.html",
+     "domain": "tagesspiegel.de",
+     "date": "2026-12-03T05:22:12+00:00"
+    },
+    {
+     "title": "Berlin-Tegel: Mann durch Schüsse verletzt – dann folgt die überraschende Entdeckung",
+     "link": "https://www.morgenpost.de/berlin/article413814734/berlin-brandenburg-polizei-blaulicht-news-aktuell-02-dezember-haselhorst-kaeltehilfe.html",
+     "domain": "morgenpost.de",
+     "date": "2026-12-03T05:38:47+00:00"
+    },
+    {
+     "title": "Berlin: 20-Jähriger angeschossen – gegen ihn liegt ein Haftbefehl vor",
+     "link": "https://www.spiegel.de/panorama/justiz/berlin-20-jaehriger-angeschossen-gegen-ihn-liegt-ein-haftbefehl-vor-a-d360ad9c-a2bb-453a-bf29-d09774c06362#ref=rss",
+     "domain": "spiegel.de",
+     "date": "2026-12-03T06:04:00+00:00"
+    },
+    {
+     "title": "Exklusiv: Krimineller am S-Bahnhof Tegel angeschossen – türkische Mafia involviert",
+     "link": "https://www.morgenpost.de/berlin/article413843670/exklusiv-krimineller-am-s-bahnhof-tegel-angeschossen-tuerkische-mafia-involviert.html",
+     "domain": "morgenpost.de",
+     "date": "2026-12-03T07:10:46+00:00"
+    }
+   ]
+  }
+ ]
+}

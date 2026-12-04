@@ -1,0 +1,510 @@
+{
+ "category": "World",
+ "timestamp": 1796291812,
+ "clusters": [
+  {
+   "cluster_number": 1,
+   "unique_domains": 59,
+   "twin_of": null,
+   "category": "Ukraine War",
+   "title": "Russian strikes kill 24 across Ukraine, damage German embassy",
+   "short_summary": "Russian drone and missile attacks killed at least 24 people and injured more than 90 across Ukraine on Wednesday, Dec. 2, damaging the German embassy and National Opera in central Kyiv, Ukrainian Interior Minister Ivan Vyhivskyi said [france24.com#1][deccanchronicle.com#1][24heures.ch#1][rferl.org#1]. In Kyiv, officials reported 10 deaths; a strike on Kharkiv’s main bus station killed six and injured at least 13 [bbc.co.uk#1][koreatimes.co.kr#1]. Germany said the attacks damaged embassy windows and the facade, but staff had taken shelter and were unharmed [bbc.co.uk#1][dw.com#1].\n\nThe attacks also hit apartment buildings, transport links and energy infrastructure as temperatures fell. Ukrainian officials reported power outages in several regions; a strike on energy infrastructure left the city of Chernihiv without electricity [france24.com#3][ndtv.com#1]. Russia has increased its winter bombardment. US-backed peace talks resumed in November after a nine-month pause but produced no breakthrough [japantoday.com#1][rte.ie#1].\n\nAt a NATO foreign ministers’ meeting in Brussels, Ukrainian President Volodymyr Zelensky urged allies to supply air-defense systems and ammunition for F-16 fighter jets and to increase interceptor production [cnn.com#1][cyprus-mail.com#1]. US Secretary of State Marco Rubio warned that the war risked spreading to other countries [france24.com#1][cnn.com#1].",
+   "domains": [
+    {
+     "name": "15min.lt"
+    },
+    {
+     "name": "france24.com"
+    },
+    {
+     "name": "lemonde.fr"
+    },
+    {
+     "name": "lidovky.cz"
+    },
+    {
+     "name": "elpais.com"
+    },
+    {
+     "name": "digi24.ro"
+    },
+    {
+     "name": "deccanchronicle.com"
+    },
+    {
+     "name": "gvwire.com"
+    },
+    {
+     "name": "news18.com"
+    },
+    {
+     "name": "abc.com.py"
+    },
+    {
+     "name": "nzherald.co.nz"
+    },
+    {
+     "name": "efsyn.gr"
+    },
+    {
+     "name": "sky.it"
+    },
+    {
+     "name": "stvr.sk"
+    },
+    {
+     "name": "straitstimes.com"
+    },
+    {
+     "name": "novayagazeta.eu"
+    },
+    {
+     "name": "sverigesradio.se"
+    },
+    {
+     "name": "globo.com"
+    },
+    {
+     "name": "naharnet.com"
+    },
+    {
+     "name": "sita.sk"
+    },
+    {
+     "name": "meduza.io"
+    },
+    {
+     "name": "ndtv.com"
+    },
+    {
+     "name": "independent.co.uk"
+    },
+    {
+     "name": "cyprus-mail.com"
+    },
+    {
+     "name": "irishnews.com"
+    },
+    {
+     "name": "politico.eu"
+    },
+    {
+     "name": "trtworld.com"
+    },
+    {
+     "name": "zdg.md"
+    },
+    {
+     "name": "aljazeera.com"
+    },
+    {
+     "name": "in.gr"
+    },
+    {
+     "name": "24heures.ch"
+    },
+    {
+     "name": "istories.media"
+    },
+    {
+     "name": "euronews.com"
+    },
+    {
+     "name": "japantoday.com"
+    },
+    {
+     "name": "koreatimes.co.kr"
+    },
+    {
+     "name": "thaipbs.or.th"
+    },
+    {
+     "name": "washingtonpost.com"
+    },
+    {
+     "name": "firstpost.com"
+    },
+    {
+     "name": "rte.ie"
+    },
+    {
+     "name": "myjoyonline.com"
+    },
+    {
+     "name": "pbs.org"
+    },
+    {
+     "name": "prothomalo.com"
+    },
+    {
+     "name": "scmp.com"
+    },
+    {
+     "name": "tagesschau.de"
+    },
+    {
+     "name": "kyivindependent.com"
+    },
+    {
+     "name": "kleinezeitung.at"
+    },
+    {
+     "name": "bluewin.ch"
+    },
+    {
+     "name": "indianexpress.com"
+    },
+    {
+     "name": "theguardian.com"
+    },
+    {
+     "name": "thehindu.com"
+    },
+    {
+     "name": "dw.com"
+    },
+    {
+     "name": "rferl.org"
+    },
+    {
+     "name": "albawaba.com"
+    },
+    {
+     "name": "sentinelcolorado.com"
+    },
+    {
+     "name": "indiatimes.com"
+    },
+    {
+     "name": "nytimes.com"
+    },
+    {
+     "name": "bbc.co.uk"
+    },
+    {
+     "name": "lsm.lv"
+    },
+    {
+     "name": "cnn.com"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Mehrere Tote bei russischem Angriff auf Busbahnhof in Charkiw",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-tote-busbahnhof-charkiw-100.html",
+     "domain": "tagesschau.de",
+     "date": "2026-12-02T14:21:53+00:00"
+    },
+    {
+     "title": "Russian strikes on Ukraine leave 24 dead, German embassy hit",
+     "link": "https://www.firstpost.com/world/russian-drone-strikes-kill-eight-in-kyiv-damage-german-embassy-zelenskyy-says-14064184.html",
+     "domain": "firstpost.com",
+     "date": "2026-12-02T20:08:37+00:00"
+    },
+    {
+     "title": "Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
+     "link": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv",
+     "domain": "france24.com",
+     "date": "2026-12-02T16:30:06+00:00"
+    },
+    {
+     "title": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
+     "link": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo",
+     "domain": "bbc.co.uk",
+     "date": "2026-12-03T00:15:42+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 2,
+   "unique_domains": 55,
+   "twin_of": null,
+   "category": "Export Controls",
+   "title": "Nvidia lawyer’s testimony deepens probe before Huang’s Senate hearing",
+   "short_summary": "Nvidia General Counsel Tim Teter’s House testimony on Wednesday contradicted Chief Executive Jensen Huang’s account on key points, according to lawmakers, deepening a congressional inquiry into suspected diversion of Nvidia AI chips to China and Huang’s ties to former Megaspeed executive Alice Huang, whom U.S. officials suspect of links to Chinese intelligence [aljazeera.com#1][ft.com#3][straitstimes.com#2]. Jensen Huang is due to testify publicly before the Senate Banking Committee on Thursday, Dec. 3, after lawmakers said his nearly 12-hour House interview left unanswered questions about export-control compliance and national-security safeguards [thehindu.com#1][nbcboston.com#1].\n\nDemocratic Rep. Gregory Meeks said Teter told lawmakers Alice Huang had asked Jensen Huang about a government-relations job at Nvidia in China while the CEO was travelling with President Donald Trump’s delegation. Teter said he advised against hiring her, and she was not hired [ndtv.com#3][lemonde.fr#1][firstpost.com#3]. Meeks said Jensen Huang had not mentioned the job request in his own interview. Lawmakers also said Teter gave more detailed answers than the CEO and that parts of their accounts conflicted [aljazeera.com#1][straitstimes.com#2].\n\nCommerce Secretary Howard Lutnick has agreed to a Senate interview under oath on Dec. 17, and the department said it would make the transcript public soon afterward [straitstimes.com#3]. House Intelligence Committee Chairman Rick Crawford has also invited Huang to a classified session on Dec. 9. Both House interview transcripts are expected to be released in the coming days [freepressjournal.in#1][dailysignal.com#1].",
+   "domains": [
+    {
+     "name": "france24.com"
+    },
+    {
+     "name": "lemonde.fr"
+    },
+    {
+     "name": "techcrunch.com"
+    },
+    {
+     "name": "deccanchronicle.com"
+    },
+    {
+     "name": "nzherald.co.nz"
+    },
+    {
+     "name": "digitimes.com"
+    },
+    {
+     "name": "eastleighvoice.co.ke"
+    },
+    {
+     "name": "pb.pl"
+    },
+    {
+     "name": "diepresse.com"
+    },
+    {
+     "name": "indiavision.com"
+    },
+    {
+     "name": "nbcboston.com"
+    },
+    {
+     "name": "letemps.ch"
+    },
+    {
+     "name": "straitstimes.com"
+    },
+    {
+     "name": "abc.net.au"
+    },
+    {
+     "name": "csmonitor.com"
+    },
+    {
+     "name": "newsday.com"
+    },
+    {
+     "name": "usnews.com"
+    },
+    {
+     "name": "liberation.fr"
+    },
+    {
+     "name": "ndtv.com"
+    },
+    {
+     "name": "thehindubusinessline.com"
+    },
+    {
+     "name": "geo.tv"
+    },
+    {
+     "name": "newstalkzb.co.nz"
+    },
+    {
+     "name": "lexpress.fr"
+    },
+    {
+     "name": "freepressjournal.in"
+    },
+    {
+     "name": "gulfnews.com"
+    },
+    {
+     "name": "abcnews.com"
+    },
+    {
+     "name": "nytimes.com"
+    },
+    {
+     "name": "nieuwsblad.be"
+    },
+    {
+     "name": "nouvelobs.com"
+    },
+    {
+     "name": "handelsblatt.com"
+    },
+    {
+     "name": "koreatimes.co.kr"
+    },
+    {
+     "name": "japantoday.com"
+    },
+    {
+     "name": "mixnews.lv"
+    },
+    {
+     "name": "lvz.de"
+    },
+    {
+     "name": "theglobeandmail.com"
+    },
+    {
+     "name": "firstpost.com"
+    },
+    {
+     "name": "dailysignal.com"
+    },
+    {
+     "name": "pbs.org"
+    },
+    {
+     "name": "ovb-online.de"
+    },
+    {
+     "name": "scmp.com"
+    },
+    {
+     "name": "nzz.ch"
+    },
+    {
+     "name": "ghacks.net"
+    },
+    {
+     "name": "noz.de"
+    },
+    {
+     "name": "theguardian.com"
+    },
+    {
+     "name": "thehindu.com"
+    },
+    {
+     "name": "gizmodo.com"
+    },
+    {
+     "name": "dw.com"
+    },
+    {
+     "name": "coindesk.com"
+    },
+    {
+     "name": "semafor.com"
+    },
+    {
+     "name": "ft.com"
+    },
+    {
+     "name": "sentinelcolorado.com"
+    },
+    {
+     "name": "aljazeera.com"
+    },
+    {
+     "name": "bbc.co.uk"
+    },
+    {
+     "name": "fox5ny.com"
+    },
+    {
+     "name": "beijingbulletin.com"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Nvidia CEO Jensen Huang to publicly testify about spy scandal",
+     "link": "https://www.ft.com/content/ebfa26cc-fae7-4c5e-9068-ae3e974aded4",
+     "domain": "ft.com",
+     "date": "2026-12-03T05:00:00+00:00"
+    },
+    {
+     "title": "What we learned from Jensen Huang’s congressional testimony ahead of public hearing",
+     "link": "https://www.theglobeandmail.com/world/article-jensen-huang-congress-testimony-nvidia-ai-chips/",
+     "domain": "theglobeandmail.com",
+     "date": "2026-12-02T22:38:28+00:00"
+    },
+    {
+     "title": "Nvidia's top lawyer faces House questions after marathon interview with Jensen Huang",
+     "link": "https://www.pbs.org/newshour/politics/nvidias-top-lawyer-faces-house-questions-after-marathon-interview-with-jensen-huang",
+     "domain": "pbs.org",
+     "date": "2026-12-02T16:08:45+00:00"
+    },
+    {
+     "title": "US Lawmakers Grill Nvidia Top Lawyer Over China Chip Smuggling Allegations",
+     "link": "https://www.ndtv.com/world-news/us-lawmakers-grill-nvidia-top-lawyer-tim-teter-over-china-chip-smuggling-allegations-12409871#publisher=newsstand",
+     "domain": "ndtv.com",
+     "date": "2026-12-03T01:17:01+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 6,
+   "unique_domains": 18,
+   "twin_of": null,
+   "category": "Migration",
+   "title": "IOM reports 176 people aboard as Senegal boat death toll remains unclear",
+   "short_summary": "The International Organization for Migration (IOM), the U.N. migration agency, says 176 people were aboard a boat that reached Mauritania after an Atlantic crossing, while the number of dead or missing remains unclear. The boat reportedly left Bargny, Senegal, for Spain’s Canary Islands. A local official says 395 people departed and 224 are missing, figures other authorities have not confirmed [afp.com#1][allafrica.com#1][wsws.org#1].\n\nSurvivors told the IOM they ran out of food and water during the journey. A two-year-old child died on arrival and another survivor later died in hospital, the agency said. It is working with Mauritanian authorities to provide survivors with emergency aid and protection support [allafrica.com#1][ndtv.com#1]. Mauritania’s coast guard said it rescued a boat carrying 177 people, including a dead girl, but denied that a vessel had sunk in Mauritanian waters [afp.com#1].\n\nSpain recorded 15,754 arrivals in the Canary Islands by boat from West Africa in November, a monthly record [afp.com#1][africanews.com#1]. Senegal’s police have also asked TikTok to remove videos, accounts and livestreams they say promote irregular sea departures. TikTok said it was investigating the request [france24.com#3]. The IOM says it is still verifying the circumstances and the number of dead or missing [allafrica.com#1].",
+   "domains": [
+    {
+     "name": "france24.com"
+    },
+    {
+     "name": "liberation.fr"
+    },
+    {
+     "name": "allafrica.com"
+    },
+    {
+     "name": "ndtv.com"
+    },
+    {
+     "name": "sita.sk"
+    },
+    {
+     "name": "washingtonpost.com"
+    },
+    {
+     "name": "africanews.com"
+    },
+    {
+     "name": "afp.com"
+    },
+    {
+     "name": "dhakatribune.com"
+    },
+    {
+     "name": "pmnewsnigeria.com"
+    },
+    {
+     "name": "vaticannews.va"
+    },
+    {
+     "name": "aawsat.com"
+    },
+    {
+     "name": "jang.com.pk"
+    },
+    {
+     "name": "bbc.co.uk"
+    },
+    {
+     "name": "dawn.com"
+    },
+    {
+     "name": "bluewin.ch"
+    },
+    {
+     "name": "ltn.com.tw"
+    },
+    {
+     "name": "wsws.org"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Over 100 feared dead on migrant boat off Mauritania",
+     "link": "https://www.france24.com/en/over-100-feared-dead-on-migrant-boat-off-mauritania",
+     "domain": "france24.com",
+     "date": "2026-12-02T21:28:11+00:00"
+    },
+    {
+     "title": "More Than 100 Feared Dead As Boat Carrying Migrants Capsizes Off Mauritania",
+     "link": "https://www.ndtv.com/world-news/more-than-100-feared-dead-on-migrant-boat-off-mauritania-12409438#publisher=newsstand",
+     "domain": "ndtv.com",
+     "date": "2026-12-03T01:51:14+00:00"
+    },
+    {
+     "title": "West Africa: New West Africa Sea Tragedy Believed to Leave More Than 100 Dead",
+     "link": "https://allafrica.com/stories/202612030027.html",
+     "domain": "allafrica.com",
+     "date": "2026-12-03T06:55:20+00:00"
+    },
+    {
+     "title": "The International Organization for Migration reports that more than 100 migrants are feared dead during a boat journey from Senegal to Mauritania, with survivors describing severe food and water shortages.",
+     "link": "https://www.afp.com/en/more-100-feared-dead-migrant-boat-mauritania",
+     "domain": "afp.com",
+     "date": "2026-12-03T00:00:00+00:00"
+    }
+   ]
+  }
+ ]
+}

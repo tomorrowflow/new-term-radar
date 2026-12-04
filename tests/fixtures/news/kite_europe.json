@@ -1,0 +1,585 @@
+{
+ "category": "Europe",
+ "timestamp": 1796292317,
+ "clusters": [
+  {
+   "cluster_number": 1,
+   "unique_domains": 64,
+   "twin_of": null,
+   "category": "Coalition Politics",
+   "title": "Spain’s business lobby warns Vox migration plan could worsen worker shortages",
+   "short_summary": "Spain’s main business lobby warned Wednesday that far-right Vox’s demands for mass deportations could deepen labor shortages as the party negotiates its role in a new government with the conservative People’s Party (PP), which won the most seats but cannot govern alone [theguardian.com#3][bloomberg.com#1]. The election ended eight years of Socialist-led rule and left the PP reliant on Vox or another parliamentary arrangement to secure power [bdtonline.com#1][thelocal.es#1].\n\nAntonio Garamendi, president of the Spanish Confederation of Business Organisations (CEOE), said granting migrants legal status based on employment would help the labor market; Vox has sought deportations of undocumented migrants and some legal residents receiving public assistance [theguardian.com#3]. Spain’s Social Security system has 3.7 million foreign contributors, while the employers’ group says businesses face worker shortages [elnacional.com#1][theguardian.com#3]. Coalition talks are expected to address migration, and Spanish media report that the parties are working toward presenting a government by January [ladepeche.fr#1].",
+   "domains": [
+    {
+     "name": "weavenews.org"
+    },
+    {
+     "name": "wsj.com"
+    },
+    {
+     "name": "elclarin.cl"
+    },
+    {
+     "name": "lemonde.fr"
+    },
+    {
+     "name": "aa.com.tr"
+    },
+    {
+     "name": "theconversation.com"
+    },
+    {
+     "name": "ministrywatch.com"
+    },
+    {
+     "name": "adevarul.ro"
+    },
+    {
+     "name": "rapporteur.com"
+    },
+    {
+     "name": "sky.it"
+    },
+    {
+     "name": "elpais.com"
+    },
+    {
+     "name": "tt.com"
+    },
+    {
+     "name": "digi24.ro"
+    },
+    {
+     "name": "ddia.org"
+    },
+    {
+     "name": "dn.pt"
+    },
+    {
+     "name": "elfinanciero.com.mx"
+    },
+    {
+     "name": "ziua.md"
+    },
+    {
+     "name": "latinoamerica21.com"
+    },
+    {
+     "name": "euobserver.com"
+    },
+    {
+     "name": "newarab.com"
+    },
+    {
+     "name": "pogled.info"
+    },
+    {
+     "name": "ladepeche.fr"
+    },
+    {
+     "name": "lesechos.fr"
+    },
+    {
+     "name": "politico.eu"
+    },
+    {
+     "name": "thelocal.es"
+    },
+    {
+     "name": "bdtonline.com"
+    },
+    {
+     "name": "telegraaf.nl"
+    },
+    {
+     "name": "truthdig.com"
+    },
+    {
+     "name": "trtworld.com"
+    },
+    {
+     "name": "nytimes.com"
+    },
+    {
+     "name": "haaretz.com"
+    },
+    {
+     "name": "hani.co.kr"
+    },
+    {
+     "name": "bloomberg.com"
+    },
+    {
+     "name": "christianpost.com"
+    },
+    {
+     "name": "denikreferendum.cz"
+    },
+    {
+     "name": "tvorimevropu.cz"
+    },
+    {
+     "name": "thejournal.ie"
+    },
+    {
+     "name": "prensalibre.com"
+    },
+    {
+     "name": "euronews.com"
+    },
+    {
+     "name": "facebook.com"
+    },
+    {
+     "name": "libertaddigital.com"
+    },
+    {
+     "name": "444.hu"
+    },
+    {
+     "name": "elnacional.com"
+    },
+    {
+     "name": "thenewslens.com"
+    },
+    {
+     "name": "jns.org"
+    },
+    {
+     "name": "bluewin.ch"
+    },
+    {
+     "name": "infomigrants.net"
+    },
+    {
+     "name": "demorgen.be"
+    },
+    {
+     "name": "theguardian.com"
+    },
+    {
+     "name": "irozhlas.cz"
+    },
+    {
+     "name": "bloombergadria.com"
+    },
+    {
+     "name": "dw.com"
+    },
+    {
+     "name": "kathimerini.gr"
+    },
+    {
+     "name": "ilmanifesto.it"
+    },
+    {
+     "name": "ft.com"
+    },
+    {
+     "name": "nationalreview.com"
+    },
+    {
+     "name": "lifo.gr"
+    },
+    {
+     "name": "ohtuleht.ee"
+    },
+    {
+     "name": "observador.pt"
+    },
+    {
+     "name": "aljazeera.com"
+    },
+    {
+     "name": "newyorker.com"
+    },
+    {
+     "name": "cumhuriyet.com.tr"
+    },
+    {
+     "name": "leparisien.fr"
+    },
+    {
+     "name": "npr.org"
+    }
+   ],
+   "articles": [
+    {
+     "title": "The Sánchez era is over as Spain tilts to the right – but no one knows quite how far",
+     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPX1JtTnhQZ0xUVzFVNGpNSlBrREVLX0FabGtrRjg3NG5kd20zenctbTFZY29Wd0JzV1AyZHdETEluSW5NSG9nSF91cWd1ajktTnhFN2x3THRPUTcwSUM4ZW8xNHhwZ0hpand2QTBMc0hETjZpRjRlUkl3YlQtOUNYNkl6SlltUkRMT2dJSGgzNjBfMXJzdXpramVjdXRxTXJ1TUhBNWR0N1dXQUVjOGdtT3lra2c0a2tYNkRyUDg0U055ZTFlM3E0",
+     "domain": "theguardian.com",
+     "date": "2026-12-02T15:27:00+00:00"
+    },
+    {
+     "title": "Opinion | Do Spain’s Elections Signal a Right-Wing Turn in Europe?",
+     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQd3ZrNDh1RzVxN25kVWo1b0wxWXFtTU04QU5tYi1HMjRoRUFGNTIxTHFITDZJRGk4Nl9IYVlfVjZjYkFEWHFIc2R5S0d6Yk11cDBZUWItV1FWak1aYTdZYVk3X2RDdWdNV21SVl8zYmxCS1JJckdFV0w5M2FNUlc4UGNMS1VsZlphVWc",
+     "domain": "nytimes.com",
+     "date": "2026-12-02T20:20:57+00:00"
+    },
+    {
+     "title": "‘A new cycle’: Spain’s election reshapes politics beyond its shift to right",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORXNCZ1ZkeUFpRWtyYkNYbjVaWndlZGJuLVFrRkNjaWZtOGRiX25vd054OHVoVzZOeDRIV3VhMl9tQzZyUkRkQjBWUHFRQlk4MFg2bGNtRldBM2N0clp1dTlYMXNFZE04ZjJxdVJpa1BfVTI2VkJiLWdlRkxmckFJdTEta0RtbldwaUw3VEpzMEcyRTlsUDYyRGNjS1phMmlnV0dGUGFvc0pKVnljM0VZNjRDRQ",
+     "domain": "aa.com.tr",
+     "date": "2026-12-02T11:48:52+00:00"
+    },
+    {
+     "title": "Why Spain’s Voters Swung to the Right",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVjBWay1lT1p2SVBYZl8tYjNyd05ucnJCdlpOaUNwRmRScmRBWEFKNHU2bkF0WVllbmFlTldESG5mbUhuXzRSR1k0RFZoT0VDd2FGclQyVXJ3TUFrSGtEMGhDREpQRUgtN09uaDFNU1BIWENNRy1abndfZFJvcXY1SGR3",
+     "domain": "newyorker.com",
+     "date": "2026-12-02T19:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 2,
+   "unique_domains": 67,
+   "twin_of": {
+    "main_category": "World",
+    "main_cluster_number": 1
+   },
+   "category": "Diplomacy",
+   "title": "Russian drone damages German embassy, Berlin vows continued Ukraine support",
+   "short_summary": "A Russian drone exploded near Germany’s embassy in central Kyiv on Dec. 2, damaging its facade and windows while staff sheltered inside. Germany’s ambassador said the mission remained operational and no embassy staff were injured [reuters.com#1][dw.com#1][indiatimes.com#1]. The strike came a day after debris damaged the British ambassador’s residence, prompting a diplomatic protest from London [reuters.com#1][theguardian.com#1].\n\nThe attacks were part of a Russian drone and missile barrage across Ukraine that killed at least 24 people, according to Ukrainian authorities [dw.com#1][france24.com#1]. German Foreign Minister Johann Wadephul said the damage would not deter Berlin from supporting Ukraine. Germany also announced an additional €33 million through a NATO mechanism for counter-drone equipment, medical assistance and winter clothing for Ukrainian forces [aa.com.tr#1][ata.gov.al#1].\n\nNATO foreign ministers were meeting in Brussels when the German mission was damaged. Germany rejected calls for the alliance to shoot down Russian missiles over Ukraine, with Wadephul saying NATO should defend allied territory “not more and not less” [theguardian.com#1].",
+   "domains": [
+    {
+     "name": "15min.lt"
+    },
+    {
+     "name": "france24.com"
+    },
+    {
+     "name": "lemonde.fr"
+    },
+    {
+     "name": "adevarul.ro"
+    },
+    {
+     "name": "aa.com.tr"
+    },
+    {
+     "name": "vnexpress.net"
+    },
+    {
+     "name": "digi24.ro"
+    },
+    {
+     "name": "deccanchronicle.com"
+    },
+    {
+     "name": "gvwire.com"
+    },
+    {
+     "name": "news18.com"
+    },
+    {
+     "name": "abc.com.py"
+    },
+    {
+     "name": "avaz.ba"
+    },
+    {
+     "name": "efsyn.gr"
+    },
+    {
+     "name": "plusinfo.mk"
+    },
+    {
+     "name": "ata.gov.al"
+    },
+    {
+     "name": "tribune.bg"
+    },
+    {
+     "name": "diepresse.com"
+    },
+    {
+     "name": "libertatea.ro"
+    },
+    {
+     "name": "kurier.at"
+    },
+    {
+     "name": "ynetnews.com"
+    },
+    {
+     "name": "24chasa.bg"
+    },
+    {
+     "name": "globo.com"
+    },
+    {
+     "name": "sverigesradio.se"
+    },
+    {
+     "name": "ukrinform.net"
+    },
+    {
+     "name": "vesti.bg"
+    },
+    {
+     "name": "sita.sk"
+    },
+    {
+     "name": "bbc.com"
+    },
+    {
+     "name": "ndtv.com"
+    },
+    {
+     "name": "independent.co.uk"
+    },
+    {
+     "name": "cyprus-mail.com"
+    },
+    {
+     "name": "politico.eu"
+    },
+    {
+     "name": "news.ge"
+    },
+    {
+     "name": "trtworld.com"
+    },
+    {
+     "name": "nu.nl"
+    },
+    {
+     "name": "in.gr"
+    },
+    {
+     "name": "hotnews.ro"
+    },
+    {
+     "name": "lalibre.be"
+    },
+    {
+     "name": "24heures.ch"
+    },
+    {
+     "name": "euronews.com"
+    },
+    {
+     "name": "japantoday.com"
+    },
+    {
+     "name": "thaipbs.or.th"
+    },
+    {
+     "name": "libertaddigital.com"
+    },
+    {
+     "name": "voceabasarabiei.md"
+    },
+    {
+     "name": "foxnews.com"
+    },
+    {
+     "name": "thairath.co.th"
+    },
+    {
+     "name": "rte.ie"
+    },
+    {
+     "name": "myjoyonline.com"
+    },
+    {
+     "name": "scmp.com"
+    },
+    {
+     "name": "reuters.com"
+    },
+    {
+     "name": "kleinezeitung.at"
+    },
+    {
+     "name": "bursa.ro"
+    },
+    {
+     "name": "indianexpress.com"
+    },
+    {
+     "name": "theguardian.com"
+    },
+    {
+     "name": "stirileprotv.ro"
+    },
+    {
+     "name": "huffingtonpost.fr"
+    },
+    {
+     "name": "dw.com"
+    },
+    {
+     "name": "koha.net"
+    },
+    {
+     "name": "rferl.org"
+    },
+    {
+     "name": "cnyes.com"
+    },
+    {
+     "name": "albawaba.com"
+    },
+    {
+     "name": "cooperativa.cl"
+    },
+    {
+     "name": "actualno.com"
+    },
+    {
+     "name": "tagesspiegel.de"
+    },
+    {
+     "name": "indiatimes.com"
+    },
+    {
+     "name": "nytimes.com"
+    },
+    {
+     "name": "stheadline.com"
+    },
+    {
+     "name": "cnn.com"
+    }
+   ],
+   "articles": [
+    {
+     "title": "German embassy and Ukrainian opera center damaged in Russian attacks on Kyiv",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZFRweHUycHRIQ0VBX2Npc1lUOTJtLWltS1ZJVmdJU045dGE4LUVjTmZ1cEFfdFR1dl9KVW52WlFhaUNLQUJmUTVpMmFSa0dyM3RNRlltQjVGWHdGS1FfbDhGZmYxZWFSbEo2R1hqTzVjTDFsUUxrYzdvcUJYZElnQ3JR",
+     "domain": "cnn.com",
+     "date": "2026-12-03T05:03:49+00:00"
+    },
+    {
+     "title": "Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQcjljM3dMYW9aOTVVTVhvRTQ2QjRzc1FoTHNUaUMtWFJVcEJvMEVQeEIteXBYZzJnbEtHQVpZODNkYlFOV29LLWN5STBQMUM3U0tnbzB4RmdOSFpKX0gtdXBDZjFETnd0alU4YXR1c05qR1lpcmx0eVJYeUtycXNYYTg3R25zcUc0WThKVTVlUUlpbFZDem80bG80NzI",
+     "domain": "france24.com",
+     "date": "2026-12-02T16:30:06+00:00"
+    },
+    {
+     "title": "Russian strikes on Ukraine leave 24 dead, German embassy hit",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/02/russian-attack-near-german-embassy-in-kyiv-kills-8_6793869_4.html",
+     "domain": "lemonde.fr",
+     "date": "2026-12-02T17:46:09+00:00"
+    },
+    {
+     "title": "Atac masiv al Rusiei asupra Kievului. Ambasada Germaniei și Opera Națională, avariate: 10 morți și aproape 60 de răniți",
+     "link": "https://adevarul.ro/stiri-externe/europa/atac-masiv-al-rusiei-asupra-kievului-masinile-ard-2576068.html",
+     "domain": "adevarul.ro",
+     "date": "2026-12-02T14:59:51+00:00"
+    }
+   ]
+  },
+  {
+   "cluster_number": 9,
+   "unique_domains": 25,
+   "twin_of": null,
+   "category": "Automotive Industry",
+   "title": "Ford unions vow fight over Cologne shutdown threatening 2,300 jobs",
+   "short_summary": "The IG Metall union has vowed to fight Ford’s plan and urged the company to reconsider. Cologne Mayor Torsten Burmester said the causes lie with Ford’s European operations and U.S. group management, not Cologne or its workers. The move would affect about 2,300 jobs and end nearly a century of passenger-car production in Germany [tageblatt.com.ar#1][lrt.lt#1]. The union says workers’ proposals to preserve production deserved serious consideration [poslovni.hr#1][tageblatt.com.ar#1].\n\nFord says a review found no viable way to make vehicle production at the Niehl plant profitable, citing Germany’s labor, energy and materials costs, regulation and competition from Chinese automakers [advancedmanufacturing.org#1][yahoo.com#2]. The decision follows a roughly $2 billion conversion of the Cologne facility for electric-vehicle production; analyst GlobalData estimates the plant will run at 22% of its annual capacity of 250,000 vehicles in 2026 [automotivelogistics.media#1][yahoo.com#2].\n\nAutomotive expert Beatrix Keim said Ford’s product positioning and pricing contributed to weak sales [swr.de#1]. Ford expects to keep parts production in Cologne and develop and sell vehicles from its Merkenich campus; a task force will examine future uses for the assembly site [theguardian.com#1][yahoo.com#1]. The company plans five European passenger-car launches by 2029 [yahoo.com#2].",
+   "domains": [
+    {
+     "name": "wlns.com"
+    },
+    {
+     "name": "yahoo.com"
+    },
+    {
+     "name": "lrt.lt"
+    },
+    {
+     "name": "heise.de"
+    },
+    {
+     "name": "habr.com"
+    },
+    {
+     "name": "seoul.co.kr"
+    },
+    {
+     "name": "pogled.info"
+    },
+    {
+     "name": "automotivemanufacturingsolutions.com"
+    },
+    {
+     "name": "automotivelogistics.media"
+    },
+    {
+     "name": "pmo.ee"
+    },
+    {
+     "name": "slashdot.org"
+    },
+    {
+     "name": "autocar.co.uk"
+    },
+    {
+     "name": "advancedmanufacturing.org"
+    },
+    {
+     "name": "hotnews.md"
+    },
+    {
+     "name": "theeagle.com"
+    },
+    {
+     "name": "swr.de"
+    },
+    {
+     "name": "akhbarona.com"
+    },
+    {
+     "name": "businesskorea.co.kr"
+    },
+    {
+     "name": "theguardian.com"
+    },
+    {
+     "name": "dw.com"
+    },
+    {
+     "name": "delfi.lv"
+    },
+    {
+     "name": "tageblatt.com.ar"
+    },
+    {
+     "name": "motortrend.com"
+    },
+    {
+     "name": "automotiveworld.com"
+    },
+    {
+     "name": "poslovni.hr"
+    }
+   ],
+   "articles": [
+    {
+     "title": "Ford to end car production in Germany as US automaker restructures its European operations",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbDhXQTFpOUlLR2JPMnJJRDV0LWVtWlE0MUZqYkc5UldwcTRSRENBWWhpQlY4dXhiMGFSMDBIeTlMZ250cUdwQWhyaTBiSEkzVXdsUWtpWnF0YXh5MnM1YlJCRmNHMWN2QmllTEl3bEZELVNZWjZ0eDdlbF9yYjVkdXZqSEpiOVNGOFBDY3ItQnF2OTFKcWFWaDRVaErSAZwBQVVfeXFMT05EZ2lnUDJCelJDcHpTOW9tX2I0X0xURERnMGtrdDI0T3BpWGxadEVMc1E3ekNpZExuNEoxSDBwa081Q1BvNm41OE81b01kY2l3c0FJSjZ5MlRMWDVJVkRkemIwUENOZ0RlYmZldEZLWmhnbE51LWxHdE5BZTRaSDUtZXotYWtlRXBKcEk2UUhKbmU0LXZwZUJ0ejRP",
+     "domain": "dw.com",
+     "date": "2026-12-02T15:20:24+00:00"
+    },
+    {
+     "title": "Ford to End Car Production in Germany After Nearly 100 Years",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUTVON2ZTaC16Z2I2bU5ZbTRMUDZwZkZUaldVU013UUZma2pWTkVweVZqbzFqX04zRnphY29VNVhKNTdjODlKV2NlNFo5VHBMSmllNzRaQWZKSFpkS0hWLTVGbDJlT3JyMUNSdjJNZWhublZnUlN1dFBvWWR6cE9Md3RxbUxjZw",
+     "domain": "motortrend.com",
+     "date": "2026-12-02T20:23:19+00:00"
+    },
+    {
+     "title": "Ford Motor Co. to End Car Production in Germany in 2028",
+     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPbUJFOTFTWWJ4Uks5SnNNZnV2d0p1WndJNTFXYzRCWXk2bUFfQzd4X29xclVoM1JhUDFCRjFWRmVlaUhuNVBnLXlYRUR3bXcxRVpMREF5TF9Ec2J0R1hRblYwVEFWdm5JRGotd1kwSVhET1pLLUhoSkItUjlKeU1QaXNJQ1Z2TFI5Zm01VUxEdFJ3UlUyTUpoSzg2d1MyQm1adEFwd0xsaWM0VXdkNVpQU1BlOG5FSzIxMEtDTm1GZ3piYUFQZHMyUmRyZzhJVkc5dExkWXpTWm5OTU1DQTl2MC1aQXJTNzVDMF9aZ0ZpNndiZHoxVDZ3ZmVnM19MUW9V",
+     "domain": "advancedmanufacturing.org",
+     "date": "2026-12-02T15:00:00+00:00"
+    },
+    {
+     "title": "Ford’s Exit From German Car Making Will Cost Up to $2.2 Billion and 2,300 Jobs",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQb0lrUjFKQUdyYVJzUk1yc1RFcWxWaHZzYktVblAyeThmNERaNHBDOG5CbUpZbnIwQWpyb2NxMHgtbTRGQU5pNWZyT3ZPbVNUbkRTYVJjQzZYYzVEazlUd0NVZWRKTGdmNHd3ME4tUU80cEJldDRvdkdDMkY4OWh2NnAybXVmXzhIRENmV1ZPVjdqYnRmb1Vr",
+     "domain": "yahoo.com",
+     "date": "2026-12-02T21:22:15+00:00"
+    }
+   ]
+  }
+ ]
+}

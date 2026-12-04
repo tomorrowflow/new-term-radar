@@ -1,0 +1,93 @@
+{
+ "news": [
+  {
+   "title": "AfD übernimmt Vorsitz im Verfassungsschutz-Kontrollgremium",
+   "firstSentence": "Die AfD wird in Sachsen-Anhalt als gesichert rechtsextremistisch eingestuft.",
+   "date": "2026-12-04T05:15:18.608+01:00",
+   "shareURL": "https://www.tagesschau.de/inland/innenpolitik/kontrollgremium-sachsenanhalt-afd-100.html",
+   "detailsweb": "https://www.tagesschau.de/inland/innenpolitik/kontrollgremium-sachsenanhalt-afd-100.html",
+   "regionIds": [],
+   "ressort": "inland",
+   "type": "story",
+   "topline": "Sachsen-Anhalt"
+  },
+  {
+   "title": "Grimm-Benne weitere Kandidatin für Ministerpräsidentenamt",
+   "firstSentence": "Darauf haben sich nach Informationen des ARD-Hauptstadtstudios SPD und Grüne geeinigt.",
+   "date": "2026-12-04T06:44:56.893+01:00",
+   "shareURL": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-wahl-ministerpraesidenten-100.html",
+   "detailsweb": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-wahl-ministerpraesidenten-100.html",
+   "regionIds": [],
+   "ressort": "inland",
+   "type": "story",
+   "topline": "Sachsen-Anhalt"
+  },
+  {
+   "title": "Nvidia-Chef räumt ein, dass Chips nach China geschmuggelt wurden",
+   "firstSentence": "Nvidia-Chef Huang hat vor dem US-Senat eingeräumt, dass seine Chips illegal nach China gelangten.",
+   "date": "2026-12-03T21:10:25.081+01:00",
+   "shareURL": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chef-anhoerung-us-senat-100.html",
+   "detailsweb": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chef-anhoerung-us-senat-100.html",
+   "regionIds": [],
+   "ressort": "wirtschaft",
+   "type": "story",
+   "topline": "Befragung von Huang im US-Senat"
+  },
+  {
+   "title": "Warum die Ölpreise 2027 sinken könnten",
+   "firstSentence": "Der Westen nimmt Russlands Schattenflotte ins Visier. Zugleich könnten die Ölpreise 2027 deutlich sinken.",
+   "date": "2026-12-04T06:23:01.210+01:00",
+   "shareURL": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/oelpreis-prognose-2027-russland-schattenflotte-100.html",
+   "detailsweb": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/oelpreis-prognose-2027-russland-schattenflotte-100.html",
+   "regionIds": [],
+   "ressort": "wirtschaft",
+   "type": "story",
+   "topline": "Kampf gegen Russlands Schattenflotte"
+  },
+  {
+   "title": "Internationale Truppe in Gaza kurz vor erstem Einsatz",
+   "firstSentence": "Innerhalb von 60 Tagen können bis zu 500 Soldaten nach Gaza verlegt werden, kündigte ISF-Kommandeur Jeffers an.",
+   "date": "2026-12-04T03:22:35.621+01:00",
+   "shareURL": "https://www.tagesschau.de/ausland/asien/gaza-internationale-friedenstruppe-100.html",
+   "detailsweb": "https://www.tagesschau.de/ausland/asien/gaza-internationale-friedenstruppe-100.html",
+   "regionIds": [],
+   "ressort": "ausland",
+   "type": "story",
+   "topline": "Unter Leitung von US-Generalmajor"
+  },
+  {
+   "title": "Wadephul prangert \"gefährliches Verhalten\" Russlands an",
+   "firstSentence": "Dass eine Drohne nahe der deutschen Botschaft in Kiew abgestürzt ist, sei kein Zufall, sagt Außenminister Wadephul.",
+   "date": "2026-12-03T20:04:50.542+01:00",
+   "shareURL": "https://www.tagesschau.de/ausland/europa/wadephul-angriff-botschaft-kiew-100.html",
+   "detailsweb": "https://www.tagesschau.de/ausland/europa/wadephul-angriff-botschaft-kiew-100.html",
+   "regionIds": [],
+   "ressort": "ausland",
+   "type": "story",
+   "topline": "Angriff nahe Botschaft in Kiew"
+  },
+  {
+   "title": "Viele befürchten, im Alter nicht gut abgesichert zu sein",
+   "firstSentence": "Wie viel Rente gibt es noch  - und was ist, wenn sie nicht reicht? Das bereitet vielen Deutschen Sorgen.",
+   "date": "2026-12-03T18:00:07.907+01:00",
+   "shareURL": "https://www.tagesschau.de/inland/deutschlandtrend/deutschlandtrend-dezember-104.html",
+   "detailsweb": "https://www.tagesschau.de/inland/deutschlandtrend/deutschlandtrend-dezember-104.html",
+   "regionIds": [],
+   "ressort": "inland",
+   "type": "story",
+   "topline": "ARD-DeutschlandTrend"
+  },
+  {
+   "title": "Wolken, Temperaturen, Wind und Aussichten",
+   "firstSentence": "Am Freitag ist es oft trüb durch Nebel oder Hochnebel, bis auf vereinzelten Niesel aber trocken.",
+   "date": "2026-12-03T19:55:13.428+01:00",
+   "shareURL": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "detailsweb": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "regionIds": [],
+   "ressort": null,
+   "type": "story",
+   "topline": "Wettervorhersage Deutschland"
+  }
+ ],
+ "type": "news"
+}

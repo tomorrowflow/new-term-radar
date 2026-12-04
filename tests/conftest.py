@@ -33,6 +33,7 @@ def english(monkeypatch):
     monkeypatch.setitem(config.DEFAULTS["builders"], "weekday", None)
     monkeypatch.setitem(config.DEFAULTS["money"], "weekday", None)
     monkeypatch.setitem(config.DEFAULTS["feeds"], "enabled", [])
+    monkeypatch.setitem(config.DEFAULTS["news"], "sources", [])
     monkeypatch.setitem(config.DEFAULTS["sidelights"], "names", 0)
     monkeypatch.setitem(config.DEFAULTS["sidelights"], "products", 0)
     monkeypatch.setitem(config.DEFAULTS["pains"], "apps", 0)

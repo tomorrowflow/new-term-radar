@@ -33,6 +33,7 @@ Signals:
                            every seller on the payment platforms of ⑧, back to 2019 (about $18 for all; see radar/seller_history.py)
   python -m radar mcp      the MCP server on stdio (needs the `mcp` package)
   python -m radar techradar [--json]   this week's edition of both tech radars (docs/tech-radar.md)
+  python -m radar news     [--out news.md] [--json]   the morning news briefing, Berlin to Welt (docs/news.md)
   python -m radar mark     "name" --ring adopt|hold|drop|auto [--quadrant "Tools & Apps"] [--note "..."]
                            your call on a term of the self-hosted AI radar
 
@@ -60,6 +61,7 @@ from urllib.parse import urlsplit
 from . import asks, breakout, config, feeds, follow, gsc, hn, money, new_sites, notify, pains, reddit, report, review, revenue, \
     seller_history, sellers, sidelights, sitemaps, sources, store, techradar, usecases, youtube
 from .i18n import t
+from .news import briefing as news
 
 SKIPPABLE = {"x", "hf", "hn", "reddit", "follow", "breakout", "sitemaps", "newsites", "revenue", "asks", "sellers", "gsc", "review", "judge",
              "usecases", "tutorials", "youtube", "feeds", "builders", "money", "sidelights"}
@@ -299,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
         return serve_mcp()
     prog = "python -m radar" if __package__ == "radar" else "new-term-radar"  # installed, the package has another name
     p = argparse.ArgumentParser(prog=prog, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["daily", "sources", "keywords", "leads", "context", "pains", "history", "techradar", "mark"])
+    p.add_argument("command", choices=["daily", "sources", "keywords", "leads", "context", "pains", "history", "techradar", "mark", "news"])
     p.add_argument("names", nargs="*", help="for `keywords` and `context`: the names to read; for `history`: pull, read, sort or report")
     p.add_argument("--repo", action="append", default=[], metavar="NAME=OWNER/REPO", help="for `keywords`: a name's GitHub repository")
     p.add_argument("--days", type=int, default=7, help="for `leads`: how far back")
@@ -354,6 +356,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_pains(args, cfg)
     if args.command == "history":
         return cmd_history(args, cfg, state)
+    if args.command == "news":
+        return news.cli(args, cfg, state)
     if args.command == "techradar":
         result = techradar.run(cfg, state)
         print(json.dumps(result, ensure_ascii=False, indent=1) if args.json else
