@@ -92,14 +92,17 @@ def test_collect_keeps_the_last_day_and_names_a_failed_source():
 SOFT = ("Pokal", "Villa")
 
 
-def fake_model(groups: dict[str, str] | None = None, continues: dict[str, tuple[str, str]] | None = None):
+def fake_model(groups: dict[str, str] | None = None, continues: dict[str, tuple[str, str]] | None = None,
+               same: tuple[tuple[str, ...], ...] = ()):
     """A stand-in for the model. `groups`: a word in a headline -> its new group's label. `continues`: a word in a
-    story's title -> (stored id, what is new)."""
+    story's title -> (stored id, what is new). `same`: sets of words, each naming stories that report one event."""
     calls = []
 
     def chat(model, system, user, max_tokens=1500):
         calls.append(system)
         data = json.loads(user)
+        if system is briefing.DEDUPE_SYSTEM:
+            return json.dumps([[h["n"] for h in data if any(w in h["title"] for w in words)] for words in same])
         if system is briefing.GROUP_SYSTEM:
             out = {}
             for h in data["headlines"]:
@@ -230,3 +233,35 @@ def test_the_command_line_writes_the_markdown_and_the_json_beside_it(tmp_path, m
     assert out.read_text().startswith("# Nachrichten · ")
     assert set(json.loads(out.with_suffix(".json").read_text())) >= {"date", "regions", "developing", "notes"}
     assert (tmp_path / "state" / "news.db").exists()
+
+
+def test_a_model_that_spends_its_tokens_before_answering_is_named_in_the_report(news_cfg, tmp_path, monkeypatch):
+    cut_off = {"choices": [{"finish_reason": "length", "message": {"role": "assistant", "content": ""}}],
+               "usage": {"prompt_tokens": 12000, "completion_tokens": 4000}}
+    monkeypatch.setattr(aisa, "_post", lambda url, body, timeout: cut_off)
+    report, _ = run(news_cfg, tmp_path)
+    assert any("max_tokens" in n for n in report["notes"])
+    assert report["cost_micros"] > 0
+
+
+def test_one_event_filed_in_two_regions_is_reported_once_with_both_outlets(news_cfg, tmp_path, monkeypatch):
+    monkeypatch.setattr(aisa, "chat", fake_model(same=(("Siegmund", "Nvidia"),)))
+    report, _ = run(news_cfg, tmp_path)
+    titles = [s["title"] for r in report["regions"].values() for s in r]
+    assert any("Nvidia" in t for t in titles) and not any("Siegmund" in t for t in titles)
+    merged = next(s for r in report["regions"].values() for s in r if "Nvidia" in s["title"])
+    assert merged["outlets"] >= 55 and merged["links"][0]["outlet"] == "deutschlandfunk.de"
+
+
+def test_a_long_summary_ends_at_a_sentence():
+    text = "Erster Satz über das Ereignis, der eine ganze Weile weitergeht und Einzelheiten nennt. " * 3 + "Rest"
+    clipped = briefing.clip(text, 200)
+    assert len(clipped) <= 200 and clipped.endswith("nennt.")
+    assert briefing.clip("kurz.", 200) == "kurz."
+
+
+def test_a_busy_feed_gives_only_its_newest_headlines():
+    got = sources.collect([src("gn/berlin")], NOW, 24 * 30, fixture, max_per_source=3)
+    assert len(got.headlines) == 3
+    everything = sources.collect([src("gn/berlin")], NOW, 24 * 30, fixture)
+    assert {h.title for h in got.headlines} == {h.title for h in sorted(everything.headlines, key=lambda h: h.published)[-3:]}

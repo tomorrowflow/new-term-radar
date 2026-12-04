@@ -63,6 +63,13 @@ class Story:
     def n_outlets(self) -> int:
         return max(self.kite_outlets, len(self.outlets))
 
+    def merge(self, other: Story) -> None:
+        """Takes in a story the model found to report the same event."""
+        self.outlets |= other.outlets
+        self.kite_outlets = max(self.kite_outlets, other.kite_outlets)
+        have = {o for o, _ in self.links}
+        self.links += [(o, u) for o, u in other.links if o not in have]
+
     def add(self, h: Headline) -> None:
         self.outlets.update((h.outlet, *h.also))
         if h.url and h.outlet not in {o for o, _ in self.links}:
@@ -185,8 +192,11 @@ class Collected:
     kite_down: bool = False
 
 
-def collect(sources: list[dict], now: datetime, window_hours: float, get: Fetch = fetch) -> Collected:
-    """Every source, in parallel. A source that cannot be fetched or parsed is named in `failed`."""
+def collect(sources: list[dict], now: datetime, window_hours: float, get: Fetch = fetch,
+            max_per_source: int | None = None) -> Collected:
+    """Every source, in parallel. A source that cannot be fetched or parsed is named in `failed`.
+    Each source gives at most its `max_per_source` newest headlines: the grouping call costs per
+    headline, and the two busiest Berlin feeds alone gave 190 a day."""
     def one(src: dict):
         return PARSERS[src["format"]](src, get)
 
@@ -199,11 +209,10 @@ def collect(sources: list[dict], now: datetime, window_hours: float, get: Fetch 
             except Exception:  # noqa: BLE001  a feed down or changed must not stop the briefing
                 got.failed.append(src["name"])
                 continue
-            for x in items:
-                if isinstance(x, Story):
-                    got.stories.append(x)
-                elif x.published >= since:
-                    got.headlines.append(x)
+            got.stories += [x for x in items if isinstance(x, Story)]
+            fresh = sorted((x for x in items if isinstance(x, Headline) and x.published >= since),
+                           key=lambda h: h.published, reverse=True)
+            got.headlines += fresh[:max_per_source]
     kite_sources = [s["name"] for s in sources if s["format"] == "kite"]
     got.kite_down = bool(kite_sources) and set(kite_sources) <= set(got.failed)
     return got

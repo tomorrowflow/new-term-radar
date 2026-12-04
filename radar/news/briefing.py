@@ -22,11 +22,16 @@ from . import memory, render, sources
 from .sources import PUBLIC, REGIONS, Fetch, Headline, Story, collect
 
 GROUP_CHUNK = 120
-CLASSIFY_CHUNK = 50
+CLASSIFY_CHUNK = 25
+# Haiku 5.5 reasons before it answers and the reasoning counts against max_tokens: a 120-headline
+# group answer took 7,900 tokens, 3,200 characters of them the answer.
+GROUP_MAX_TOKENS = 16000
+CLASSIFY_MAX_TOKENS = 16000
+DEDUPE_MAX_TOKENS = 8000
 PRE_RANK_TOP = 60
 PRE_RANK_PER_REGION = 12
 MAX_LINKS = 3
-SUMMARY_CHARS = 280
+SUMMARY_CHARS = 320
 DEVELOPING_DAYS = 3
 TIE_BREAK = ("tagesschau.de", "deutschlandfunk.de")
 
@@ -49,12 +54,20 @@ CLASSIFY_SYSTEM = (
     "`hard` is true for politics, the economy, society and major incidents, false for sport, celebrities, TV and "
     "culture reviews, lifestyle and real-estate curiosities.\n"
     "Write `title_de`, a short German headline, and `summary_de`, two plain German sentences of at most 280 "
-    "characters, from the given title and summary only (translate when they are English).\n"
+    "characters, from the given title and summary only (translate when they are English). Never write that "
+    "details are missing, unknown or not given; when the source says little, write one sentence.\n"
     "`stored` lists stories of earlier briefings. `continues` is the id of the stored story this one continues "
     "(the same ongoing event), or null. When it continues one, `new_today` is one German line on what is new "
     "today, or \"\" when nothing is.\n"
     "Answer with JSON only, one object per story, in the same order: [{\"i\": 0, \"region\": \"berlin\", "
     "\"hard\": true, \"title_de\": \"...\", \"summary_de\": \"...\", \"continues\": null, \"new_today\": \"\"}, ...]"
+)
+
+DEDUPE_SYSTEM = (
+    "You get numbered German news headlines. Find the ones that report the same event (the same incident, decision "
+    "or announcement), however they are worded. Answer with JSON only: a list of groups, each the numbers of the "
+    "headlines about one event, e.g. [[1, 7], [3, 4, 12]]. Leave out headlines that stand alone; answer [] when "
+    "none repeat."
 )
 
 
@@ -89,7 +102,7 @@ def group(stories: list[Story], headlines: list[Headline], model: str, errors: l
         user = json.dumps({"stories": [{"n": i + 1, "title": s.title, "summary": s.summary[:160]} for i, s in enumerate(stories)],
                            "headlines": [{"n": i + 1, "title": h.title, "outlet": h.outlet} for i, h in enumerate(chunk)]},
                           ensure_ascii=False)
-        answer = _json(_ask(model, GROUP_SYSTEM, user, 4000, errors), "{")
+        answer = _json(_ask(model, GROUP_SYSTEM, user, GROUP_MAX_TOKENS, errors), "{")
         if not isinstance(answer, dict):
             _warn(f"group: no usable answer for {len(chunk)} headlines; each stays a story of its own")
             answer = {}
@@ -176,7 +189,7 @@ def classify(stories: list[Story], stored: dict[str, memory.Stored], model: str,
         user = json.dumps({"today": today.isoformat(), "stored": past,
                            "stories": [{"i": i, "hint": s.region_hint, "title": s.title, "summary": s.summary[:400],
                                         "outlets": s.n_outlets} for i, s in enumerate(chunk)]}, ensure_ascii=False)
-        verdicts = parse_classify(_json(_ask(model, CLASSIFY_SYSTEM, user, 12000, errors), "["), len(chunk), set(stored))
+        verdicts = parse_classify(_json(_ask(model, CLASSIFY_SYSTEM, user, CLASSIFY_MAX_TOKENS, errors), "["), len(chunk), set(stored))
         if len(verdicts) < len(chunk):
             _warn(f"classify: {len(chunk) - len(verdicts)} of {len(chunk)} stories without a verdict; kept their feed's region")
         return verdicts
@@ -187,11 +200,43 @@ def classify(stories: list[Story], stored: dict[str, memory.Stored], model: str,
         for chunk, verdicts in zip(chunks, pool.map(ask, chunks)):
             for i, s in enumerate(chunk):
                 v = verdicts.get(i, {})
-                summary = v.get("summary_de", s.summary)
                 out.append(replace(s, region=v.get("region", s.region_hint), hard=v.get("hard", True), title=v.get("title_de", s.title),
-                                   summary=summary if len(summary) <= SUMMARY_CHARS else summary[:SUMMARY_CHARS - 1].rstrip() + "…",
+                                   summary=clip(v.get("summary_de", s.summary)),
                                    continues=v.get("continues"), new_today=v.get("new_today", "") if v.get("continues") else ""))
     return out
+
+
+def dedupe(stories: list[Story], model: str, per_region: int, errors: list[str]) -> list[Story]:
+    """Merges the stories that report one event into the one with the most outlets. Kite files one event in
+    several regions (IRIS-T for Ukraine under Germany and under Europe), and `twin_of` names only some."""
+    ranked = sorted(stories, key=rank)
+    shown = [s for r in REGIONS for s in [x for x in ranked if (x.region or x.region_hint) == r][:3 * per_region]]
+    if len(shown) < 2:
+        return stories
+    user = json.dumps([{"n": i + 1, "title": s.title} for i, s in enumerate(shown)], ensure_ascii=False)
+    answer = _json(_ask(model, DEDUPE_SYSTEM, user, DEDUPE_MAX_TOKENS, errors), "[")
+    gone: set[int] = set()
+    for g in answer if isinstance(answer, list) else []:
+        numbers = {n for n in g if isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= len(shown)} if isinstance(g, list) else set()
+        members = sorted((shown[n - 1] for n in numbers if id(shown[n - 1]) not in gone), key=rank)
+        if len(members) < 2:
+            continue
+        keep, *rest = members
+        for s in rest:
+            keep.merge(s)
+            if not keep.continues and s.continues:
+                keep.continues, keep.new_today = s.continues, s.new_today
+            gone.add(id(s))
+    return [s for s in stories if id(s) not in gone]
+
+
+def clip(text: str, n: int = SUMMARY_CHARS) -> str:
+    """At most n characters, ending at a sentence when one ends in the second half."""
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[:end + 1] if end > n // 2 else cut.rsplit(" ", 1)[0] + " …"
 
 
 def select(stories: list[Story], stored: dict[str, memory.Stored], today: date, per_region: int,
@@ -230,13 +275,13 @@ def run(cfg: dict, state: Path, now: datetime | None = None, get: Fetch | None =
     now = now or datetime.now(timezone.utc)
     today = now.astimezone().date() if now.tzinfo else now.date()
     errors: list[str] = []
-    got = collect(nc["sources"], now, nc["window_hours"], get or sources.fetch)
+    got = collect(nc["sources"], now, nc["window_hours"], get or sources.fetch, nc.get("max_per_source"))
     conn = memory.connect(state)
     stored = memory.recent(conn, today, nc["keep_days"])
     grouped = group(got.stories, got.headlines, nc["model"], errors)
     candidates = prerank(grouped)
     ids = {s.key: memory.new_id(today, s.title) for s in candidates}
-    chosen = classify(candidates, stored, nc["model"], today, errors)
+    chosen = dedupe(classify(candidates, stored, nc["model"], today, errors), nc["model"], nc["per_region"], errors)
     regions, developing = select(chosen, stored, today, nc["per_region"], nc["soft_min_outlets"])
 
     def entry(s: Story) -> dict:

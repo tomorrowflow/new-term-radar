@@ -150,7 +150,10 @@ def chat(model: str, system: str, user: str, max_tokens: int = 1500) -> str:
     body = _post(CHAT, req, CHAT_TIMEOUT)
     try:
         text = body["choices"][0]["message"]["content"] or ""
+        cut_off = body["choices"][0].get("finish_reason") == "length"
     except (KeyError, IndexError, TypeError) as exc:
         raise AisaError(f"unexpected chat answer: {str(body)[:160]}") from exc
     _CHAT_COST_MICROS += estimate_chat_cost(model, body, len(system) + len(user), len(text))
+    if cut_off and not text:            # a reasoning model can spend all of max_tokens before it answers
+        raise AisaError(f"no answer within max_tokens={max_tokens}: the model used them all")
     return text
