@@ -98,7 +98,7 @@ Paid work runs as a job. A job takes minutes, and the container runs one job at 
 | `{"command": "keywords", "names": ["photocraft"], "repos": {"photocraft": "storytold/photocraft"}}` | The keyword table for names the user gives. `repos` is optional. Use at most 8 names in one call | About $0.05 a name plus $0.09 a call. 40 to 90 seconds a name |
 | `{"command": "pains", "topic": "ai headshot"}` | What people complain about for a kind of tool | About $0.05. 1 to 2 minutes |
 | `{"command": "sources"}` | X and Hugging Face only | $0.003 an X account. About 10 seconds each |
-| `{"command": "news"}` | The German news briefing, now. Read it with `/news/latest` when the job is done | About $0.10 to $0.15. A few minutes |
+| `{"command": "news"}` | The German news briefing, now. Read it with `/news/latest` when the job is done | About $0.35. About 3 minutes |
 | `{"command": "daily", "skip": ["x", "hf"]}` | Every other signal, then the keyword table for up to 5 names. Leave out `skip` to include X and Hugging Face. `"weekly": ["asks", "sellers"]` adds the Reddit asks and new sellers today | About $0.30. 10 to 15 minutes |
 
 ```bash
