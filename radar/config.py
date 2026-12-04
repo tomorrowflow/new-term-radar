@@ -25,6 +25,8 @@ DEFAULTS = {
     "known_terms": [],
     "stop_words": [],
     "judge": {"model": "gpt-4.1-mini", "min_score": 0.5},
+    # docs/tech-radar.md: the model that sorts leads onto the self-hosted AI radar; gpt-4.1-mini missed MCP servers and protocols
+    "techradar": {"model": "claude-haiku-5-5"},
     "breakout": {"window_days": 14, "min_stars": 300, "velocity_min": 200, "delta_min": 400, "categories": {
         "ai": {"topics": ["ai", "llm", "agents", "ai-agents", "ai-agent", "machine-learning", "deep-learning",
                           "generative-ai", "mcp", "rag"], "min_stars": 100, "velocity_min": 50, "delta_min": 100, "gain_min": 20},

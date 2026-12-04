@@ -441,6 +441,8 @@ DeepSeek Harness does not pass the variables that look like keys on to a server,
 
 `docker compose up -d` runs the radar behind a small HTTP API with a bearer token, and can also run the daily schedule. The skill in `openclaw/skills/new-term-radar-remote` lets an OpenClaw instance use it. To set it up, read [docs/docker-openclaw.md](docs/docker-openclaw.md).
 
+With `RADAR_VIEW_TOKEN` set, the container also serves two Thoughtworks-style tech radars of what it found (self-hosted AI, and AI keywords), rebuilt each week with the blips' movement, and the skill records what you adopted. See [docs/tech-radar.md](docs/tech-radar.md).
+
 ## Run it on GitHub Actions
 
 `.github/workflows/radar.yml` runs `sources` every 8 hours and `daily` once a day, keeps the state in the Actions cache, and writes each report to the run summary. It is off until you opt in:

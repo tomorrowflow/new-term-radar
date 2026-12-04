@@ -85,6 +85,17 @@ http://127.0.0.1:8787/feed.xml?token=<RADAR_API_TOKEN>
 
 Add this URL to your aggregator, with the host from step 2 if the aggregator runs somewhere else. The container's request log hides the token, but your aggregator stores the URL. Use this token only for the radar. The feed fills from scheduled runs (step 5) and from runs that OpenClaw starts. `sources` writes a report only when it finds a new name, so a quiet day adds no item.
 
+## 7. Optional: the tech radar pages
+
+The container can draw what it found as two Thoughtworks-style tech radars ([tech-radar.md](tech-radar.md)). The skill then links to them and records what you adopted. To turn them on:
+
+1. In `.env`, set `RADAR_VIEW_TOKEN` to a second random string (`openssl rand -hex 24`). It opens only the radar pages, so a link pasted into a chat cannot start paid jobs.
+2. Publish the port where your browser can reach it. For the LAN, add `"<lan-ip>:8787:8787"` to the `ports` in `docker-compose.override.yml`.
+3. In `.env`, set `RADAR_PUBLIC_URL` to that address, for example `http://192.168.2.13:8787`. The API puts it in the links it hands to OpenClaw, so OpenClaw needs no new setting.
+4. Run `docker compose up -d --build`, then copy the skill to OpenClaw again (step 3).
+
+The radars fill after the next scheduled `daily`. To fill them now, queue `{"command": "techradar"}` (the first run sorts the last 60 days of leads with Claude Haiku 5.5, about $0.45 once). Open `http://<lan-ip>:8787/radar/<RADAR_VIEW_TOKEN>/`.
+
 ## Troubleshooting
 
 - `401` means that the token in OpenClaw is different from `RADAR_API_TOKEN` in `.env`.

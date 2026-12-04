@@ -63,7 +63,7 @@ def test_context_says_what_the_radar_knows_about_a_name(api):
     code, body = call(url, "/context?name=Photocraft&name=nothing")
     assert code == 200 and [n["name"] for n in body["names"]] == ["Photocraft", "nothing"]
     assert body["names"][0]["lead"]["links"] == [{"by": "Simon Willison", "text": "Photocraft is out", "url": "https://simonwillison.net/p"}]
-    assert body["names"][1] == {"name": "nothing", "lead": None, "videos": []}
+    assert body["names"][1] == {"name": "nothing", "lead": None, "videos": [], "radar": None}
     assert call(url, "/context")[0] == 400
 
 

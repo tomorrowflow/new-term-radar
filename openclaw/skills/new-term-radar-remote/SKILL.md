@@ -1,6 +1,6 @@
 ---
 name: new-term-radar-remote
-description: Names of new AI models, products and repositories seen in the last 24 hours (X, Hugging Face, Hacker News, Reddit, AI blogs, newsletters, YouTube channels and AI builders' X posts, GitHub breakouts overall and per category such as ai and self-hosted, sitemaps), and a keyword priority table for them sized against Google Ads volume and Google Trends, with prioritize, watch or skip; also checks the newsletters in the agent's own mailbox against the radar. Use when the user wants today's new AI keywords, an AI trend radar, keyword research on names they already have, or what people complain about for a kind of AI tool. Talks to a new-term-radar container over HTTP with curl.
+description: Names of new AI models, products and repositories seen in the last 24 hours (X, Hugging Face, Hacker News, Reddit, AI blogs, newsletters, YouTube channels and AI builders' X posts, GitHub breakouts overall and per category such as ai and self-hosted, sitemaps), and a keyword priority table for them sized against Google Ads volume and Google Trends, with prioritize, watch or skip; also checks the newsletters in the agent's own mailbox against the radar, and keeps a Thoughtworks-style tech radar (self-hosted AI, and AI keywords) where the user records what they adopted. Use when the user wants today's new AI keywords, an AI trend radar, keyword research on names they already have, what people complain about for a kind of AI tool, the tech radar, or when the user says they adopted, put on hold or dropped a technology. Talks to a new-term-radar container over HTTP with curl.
 metadata: {"openclaw": {"emoji": "📡", "requires": {"bins": ["curl"], "env": ["RADAR_URL", "RADAR_API_TOKEN"]}, "primaryEnv": "RADAR_API_TOKEN"}}
 ---
 
@@ -48,7 +48,36 @@ When the user asks about a name, or before you explain a lead, read what the rad
 curl -fsS -H "$AUTH" "$RADAR_URL/context?name=free%20my%20tv&name=tstack"
 ```
 
-Each entry in `names` has `lead` and `videos`. `lead` is null when the radar never reported the name; otherwise it has `signals`, `notes`, `first_seen`, `verdict` and `links` (the posts that carried it: `by`, `text`, `url`). `videos` lists what a YouTube channel such as GitHub Awesome said about it: `text` is the narrator's words and `url` opens the video at that second. Explain the name from these words and links, cite one of them, and do not guess beyond them. Empty `videos` and a null `lead` mean the radar knows nothing about the name. Say so.
+Each entry in `names` has `lead`, `videos` and `radar`. `lead` is null when the radar never reported the name; otherwise it has `signals`, `notes`, `first_seen`, `verdict` and `links` (the posts that carried it: `by`, `text`, `url`). `videos` lists what a YouTube channel such as GitHub Awesome said about it: `text` is the narrator's words and `url` opens the video at that second. Explain the name from these words and links, cite one of them, and do not guess beyond them. Empty `videos` and a null `lead` mean the radar knows nothing about the name. Say so. `radar` is the name's place on the self-hosted AI tech radar (`ring`, `quadrant`, `status`, `edition`), or null when it is not on it.
+
+## Free: the tech radar
+
+The container keeps two tech radars in the style of the Thoughtworks Technology Radar, rebuilt after each scheduled daily run. An edition is an ISO week, and `status` is the move since last week's edition.
+
+- `self-hosted-ai`: what a team running its own AI stack should look at. Quadrants: Models, Platforms & Runtimes, Tools & Apps, Techniques & Standards. Rings from the centre: Adopt (the user adopted it), Trial (confirmed by more than one source), Assess (new, one source), Hold (was promising, faded).
+- `ai-keywords`: the keyword table's terms. Quadrants: Video, Voice & Audio, Image & 3D, Text & Code. Rings: Prioritize, Watch, Early (not sized yet), Skip.
+
+```bash
+curl -fsS -H "$AUTH" "$RADAR_URL/radar/blips?radar=self-hosted-ai"
+```
+
+The answer has `edition`, `blips` (each `term`, `quadrant`, `ring`, `status`: `New`, `Moved In`, `Moved Out` or `No Change`), `overview` (this week's movements on both radars) and `page` (the radar drawing). Give the user the `overview` and `page` links exactly as returned. They hold a read-only token for the radar pages and open in a browser on the LAN. If they are null, the container has no `RADAR_VIEW_TOKEN`. Say so and leave the links out.
+
+## Free: the user adopted, held or dropped a technology
+
+Only the user puts a technology in Adopt. When the user says they adopted something, use it in production, stopped using it, or want it off the radar, record it:
+
+```bash
+curl -fsS -H "$AUTH" -H "Content-Type: application/json" \
+  -d '{"term": "hermes agent", "ring": "adopt", "note": "runs our support bot"}' "$RADAR_URL/radar/mark"
+```
+
+- `ring`: `adopt` (in use), `hold` (tried it, stay away), `drop` (not a technology for this radar), or `auto` (forget the user's call and let the evidence decide again).
+- `note`: the user's reason in their words, short. It shows on the blip.
+- A term the radar never placed needs `quadrant`, one of the four above. When the API answers 400 and asks for the quadrant, pick the one that fits, tell the user which, and send again.
+- Use the name as the user says it. The radar matches it to its own term, ignoring case and spacing.
+
+The answer's `now` is the term's new place. Confirm it to the user in one line with the `page` link from `/radar/blips`. Do not record a mark the user did not ask for, and do not read "I tried X" as adopting it. Ask.
 
 ## Paid: queue a job, then poll it
 
@@ -137,11 +166,12 @@ Rules for mail:
 
 ## Deliver
 
-1. Today's new names, strongest first: what each is, where it was seen (X, Hugging Face, HN, Reddit, a feed such as Simon Willison, a YouTube channel or a builder's post such as @swyx, a GitHub breakout and its category, a sitemap) and how strongly, and one link.
+0. The first line: the tech radar's `overview` link from `/radar/blips`, with the edition and the number of blips that are new or moved this edition.
+1. Today's new names, strongest first, each with its ring on the self-hosted AI radar when `/context` gives one ("Trial, moved in"): what each is, where it was seen (X, Hugging Face, HN, Reddit, a feed such as Simon Willison, a YouTube channel or a builder's post such as @swyx, a GitHub breakout and its category, a sitemap) and how strongly, and one link.
    Give the GitHub breakout tables by category (general, ai, self-hosted) with each repo's stars a day and gain since yesterday, and a "What it is" column: one short line per repo, in the user's language, saying what the repo does. Write it from the repo's `description` in `report.json` (`breakout.repos` and `breakout.categories.<name>.repos`; the Markdown cuts it at 60 characters) and, for a repo with 📺, from what the channel said. Translate a description in another language. A repo with neither gets "no description", never a guess from its name. A 📺 after a repo links to the second a YouTube channel (GitHub Awesome) showed it; the report quotes what the channel said under the tables.
 2. The priority table, sorted prioritize, then watch, then skip, with one short reason per row from the fields above.
 3. The long-tails, the co-searched names and every caveat that applies.
-4. Newsletters: a table with the columns Name, Newsletter and date, Status, and Link, sorted radar lead, then newsletter only, then radar context only. Under it, one line per newsletter that you read but that named nothing new, one line with the number of ads and own-product mentions you left out per newsletter (such as "Kilo: 4"), and the number of mails that you skipped because they were not newsletters.
+4. Newsletters: a table with the columns Name, Newsletter and date, Status, Radar (the ring from `/context`, or empty), and Link, sorted radar lead, then newsletter only, then radar context only. Under it, one line per newsletter that you read but that named nothing new, one line with the number of ads and own-product mentions you left out per newsletter (such as "Kilo: 4"), and the number of mails that you skipped because they were not newsletters.
 5. Two or three lines of advice. Search volume data runs about two months behind.
 
 Do not add names, rows, volumes or dates from your own knowledge. The output is what the radar saw, and what the newsletters said.

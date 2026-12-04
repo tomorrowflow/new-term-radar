@@ -14,11 +14,25 @@ Every request but /health needs `Authorization: Bearer $RADAR_API_TOKEN`.
                                {"command": "pains", "topic": "ai headshot"}
                                {"command": "sources"}
                                {"command": "daily", "skip": ["x", "hf"], "weekly": ["asks", "sellers"]}
+                               {"command": "techradar"}
   GET  /jobs                 the jobs this process has run, newest first
   GET  /jobs/<id>            one job: status queued|running|done|failed, and its output when done
   GET  /jobs/<id>/report.json  the full report.json of a `daily` job
   GET  /feed.xml             RSS 2.0 of the last 30 `daily` and `sources` reports. Feed readers
                              rarely send headers, so this one also takes ?token=...
+  GET  /radar/blips?radar=self-hosted-ai   the tech radar's current edition, with movement, and
+                             `page`, the link to show a person. Free, instant.
+  POST /radar/mark           {"term": "hermes agent", "ring": "adopt"|"hold"|"drop"|"auto",
+                              "quadrant": "Tools & Apps", "note": "..."}: a person's call on a term
+                             of the self-hosted AI radar; rebuilds this week's edition. Free.
+
+The tech radar pages (docs/tech-radar.md) take RADAR_VIEW_TOKEN in the path instead, a token
+that can only read them, so a link pasted into a chat cannot start paid jobs:
+
+  GET  /radar/<view-token>/              this week's movements and links to both radars
+  GET  /radar/<view-token>/<radar>       the build-your-own-radar page for one radar
+  GET  /radar/<view-token>/data/<file>   an edition in BYOR's JSON
+  GET  /radar/app/<radar>/...            the BYOR page itself (static, no data)
 
 Jobs run one at a time, in a subprocess of the command line, so two runs never write the
 same state at once. With RADAR_SCHEDULE=on the same queue also takes the schedule of
@@ -29,7 +43,9 @@ time in the container's TZ. The job list lives in memory; reports stay in RADAR_
 from __future__ import annotations
 
 import hmac
+import html
 import json
+import mimetypes
 import re
 import os
 import queue
@@ -47,7 +63,7 @@ from urllib.parse import parse_qs, urlparse
 from xml.sax.saxutils import escape
 
 from . import __main__ as cli
-from . import notify
+from . import notify, techradar
 
 WEEKLY = {"asks": "--asks", "sellers": "--sellers", "new-sites": "--new-sites", "revenue": "--revenue", "feeds": "--feeds"}
 TIMEOUT_S = 45 * 60
@@ -84,6 +100,8 @@ def argv_for(body: dict, report: Path) -> list[str]:
         if not isinstance(topic, str) or not topic.strip():
             raise ValueError("pains: `topic` is the kind of tool, e.g. \"ai headshot\"")
         return ["pains", topic, "--json", *common]
+    if command == "techradar":
+        return ["techradar", "--json", *common]
     if command in ("sources", "daily"):
         skip, weekly = body.get("skip") or [], body.get("weekly") or []
         if not set(skip) <= cli.SKIPPABLE:
@@ -91,7 +109,7 @@ def argv_for(body: dict, report: Path) -> list[str]:
         if command == "sources" and weekly or not set(weekly) <= WEEKLY.keys():
             raise ValueError(f"weekly: `daily` only, any of {sorted(WEEKLY)}")
         return [command, *common, "--out", str(report), *(["--skip", ",".join(skip)] if skip else []), *[WEEKLY[w] for w in weekly]]
-    raise ValueError("command: keywords, pains, sources or daily")
+    raise ValueError("command: keywords, pains, sources, daily or techradar")
 
 
 class Jobs:
@@ -213,18 +231,88 @@ def schedule(jobs: Jobs, slots: list, tz: timezone | None) -> None:
     while True:
         for command, skip in due(datetime.now(tz), fired, slots):
             jobs.submit({"command": command, "skip": skip}, by="schedule")
+            if command == "daily":       # the queue is serial, so the radars read today's leads
+                jobs.submit({"command": "techradar"}, by="schedule")
         time.sleep(30)
 
 
-def handler(jobs: Jobs, token: str):
+def radar_page(view: str, radar: str) -> str:
+    return f"/radar/{view}/{radar}"
+
+
+def public_url(path: str) -> str:
+    return os.environ.get("RADAR_PUBLIC_URL", "").rstrip("/") + path
+
+
+def radar_index(state: Path, view: str) -> str:
+    """This week's movements on both radars, the page a chat link opens."""
+    conn = techradar.connect(state)
+    parts = []
+    arrow = {"New": "new", "Moved In": "↑ in", "Moved Out": "↓ out"}
+    for radar, spec in techradar.RADARS.items():
+        edition, rows = techradar.edition_rows(conn, radar)
+        link = radar_page(view, radar)
+        parts.append(f'<h2><a href="{link}">{html.escape(spec["title"])}</a> <small>{edition or "no edition yet"}</small></h2>')
+        if not rows:
+            continue
+        counts = " · ".join(f"{r} {sum(1 for x in rows if x['ring'] == r)}" for r in spec["rings"])
+        parts.append(f"<p>{counts}</p>")
+        moved = [r for r in rows if r["status"] in arrow]
+        moved.sort(key=lambda r: (list(arrow).index(r["status"]), spec["rings"].index(r["ring"]), r["term"]))
+        if moved:
+            parts.append("<table><tr><th>Term</th><th>Ring</th><th>Quadrant</th><th>Move</th></tr>" + "".join(
+                f"<tr><td>{html.escape(r['term'])}</td><td>{r['ring']}</td><td>{html.escape(r['quadrant'])}</td><td>{arrow[r['status']]}</td></tr>"
+                for r in moved) + "</table>")
+        else:
+            parts.append("<p>No movement this edition.</p>")
+        older = techradar.editions(state)[radar][1:9]
+        if older:
+            parts.append("<p>Earlier: " + " ".join(
+                f'<a href="/radar/app/{radar}/?documentId=/radar/{view}/data/{radar}-{e}.json">{e}</a>' for e in older) + "</p>")
+    return ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            "<title>Tech radar</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:2em auto;padding:0 16px;"
+            "background:#fff;color:#111}td,th{padding:2px 10px;text-align:left;border-bottom:1px solid #ddd}small{color:#666}"
+            "@media (prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8cf}td,th{border-color:#333}}</style></head>"
+            "<body><h1>Tech radar</h1>" + "".join(parts) +
+            '<p><small>Drawn with <a href="https://github.com/thoughtworks/build-your-own-radar">build-your-own-radar</a> '
+            "(AGPL-3.0).</small></p></body></html>")
+
+
+def handler(jobs: Jobs, token: str, view_token: str = "", byor_dir: Path | None = None):
     class Handler(BaseHTTPRequestHandler):
-        def _send(self, code: int, body, content_type: str = "application/json; charset=utf-8") -> None:
-            data = body.encode() if isinstance(body, str) else json.dumps(body, ensure_ascii=False, default=str).encode()
+        def _send(self, code: int, body, content_type: str = "application/json; charset=utf-8", headers: dict | None = None) -> None:
+            data = body if isinstance(body, bytes) else body.encode() if isinstance(body, str) else \
+                json.dumps(body, ensure_ascii=False, default=str).encode()
             self.send_response(code)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(data)))
+            for k, v in (headers or {}).items():
+                self.send_header(k, v)
             self.end_headers()
             self.wfile.write(data)
+
+        def _file(self, root: Path, rel: str) -> None:
+            path = (root / (rel or "index.html")).resolve()
+            if not path.is_relative_to(root.resolve()) or not path.is_file():
+                return self._send(404, {"error": "not found"})
+            self._send(200, path.read_bytes(), mimetypes.guess_type(path.name)[0] or "application/octet-stream")
+
+        def _radar_view(self, parts: list[str]) -> None:
+            """/radar/... without the bearer token: BYOR's static page, or the views behind RADAR_VIEW_TOKEN."""
+            if parts[1] == "app" and len(parts) >= 3 and parts[2] in techradar.RADARS and byor_dir:
+                return self._file(byor_dir / parts[2], "/".join(parts[3:]))
+            if not view_token or not hmac.compare_digest(parts[1].encode(), view_token.encode()):
+                return self._send(404, {"error": "not found"})
+            state = _paths()[1]
+            if len(parts) == 2:
+                return self._send(200, radar_index(state, parts[1]), "text/html; charset=utf-8")
+            if len(parts) == 3 and parts[2] in techradar.RADARS:
+                edition = techradar.editions(state)[parts[2]][:1] or ["latest"]     # BYOR titles the page after the file
+                doc = f"/radar/{parts[1]}/data/{parts[2]}-{edition[0]}.json"
+                return self._send(302, "", "text/plain", {"Location": f"/radar/app/{parts[2]}/?documentId={doc}"})
+            if len(parts) == 4 and parts[2] == "data" and parts[3].endswith(".json"):
+                return self._file(state / "radar", parts[3])
+            self._send(404, {"error": "not found"})
 
         def _authorized(self, query_token: str = "") -> bool:
             given = self.headers.get("Authorization", "").removeprefix("Bearer ").strip() or query_token
@@ -238,6 +326,10 @@ def handler(jobs: Jobs, token: str):
             parts = [p for p in url.path.split("/") if p]
             if parts == ["health"]:
                 return self._send(200, {"ok": True})
+            if len(parts) >= 2 and parts[0] == "radar" and parts[1] not in ("blips", "mark"):
+                return self._radar_view(parts)
+            if len(parts) == 2 and parts[0] == "images" and byor_dir:     # BYOR asks for its icons at the root
+                return self._file(byor_dir / techradar.SELF_HOSTED / "images", parts[1])
             if parts == ["feed.xml"]:
                 if not self._authorized(parse_qs(url.query).get("token", [""])[0]):
                     return
@@ -256,6 +348,15 @@ def handler(jobs: Jobs, token: str):
                 if not 1 <= len(names) <= 8:
                     return self._send(400, {"error": "give 1 to 8 `name` parameters"})
                 return self._send(200, cli.context(_paths()[1], names))
+            if parts == ["radar", "blips"]:
+                radar = parse_qs(url.query).get("radar", [techradar.SELF_HOSTED])[0]
+                if radar not in techradar.RADARS:
+                    return self._send(400, {"error": f"radar: one of {sorted(techradar.RADARS)}"})
+                edition, rows = techradar.edition_rows(techradar.connect(_paths()[1]), radar)
+                return self._send(200, {"radar": radar, "edition": edition, "rings": techradar.RADARS[radar]["rings"],
+                                        "page": public_url(radar_page(view_token, radar)) if view_token else None,
+                                        "overview": public_url(f"/radar/{view_token}/") if view_token else None,
+                                        "blips": [{k: r[k] for k in ("term", "quadrant", "ring", "status")} for r in rows]})
             if parts == ["jobs"]:
                 return self._send(200, {"jobs": jobs.listing()})
             if len(parts) == 2 and parts[0] == "jobs":
@@ -269,19 +370,26 @@ def handler(jobs: Jobs, token: str):
         def do_POST(self) -> None:
             if not self._authorized():
                 return
-            if urlparse(self.path).path.rstrip("/") != "/jobs":
+            path = urlparse(self.path).path.rstrip("/")
+            if path not in ("/jobs", "/radar/mark"):
                 return self._send(404, {"error": "not found"})
             try:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
                 if not isinstance(body, dict):
                     raise ValueError("the body is a JSON object")
+                if path == "/radar/mark":
+                    if not isinstance(body.get("term"), str) or not isinstance(body.get("ring"), str):
+                        raise ValueError('`term` and `ring` are strings: {"term": "hermes agent", "ring": "adopt"}')
+                    return self._send(200, techradar.mark(_paths()[1], body["term"], body["ring"], body.get("quadrant"),
+                                                          str(body.get("note") or "")))
                 job = jobs.submit(body)
             except (ValueError, json.JSONDecodeError) as exc:
                 return self._send(400, {"error": str(exc)})
             self._send(202, {"id": job["id"], "status": job["status"], "poll": f"/jobs/{job['id']}"})
 
         def log_message(self, fmt, *args) -> None:
-            sys.stderr.write(f"{_now()} {self.address_string()} {TOKEN_IN_QUERY.sub('token=…', fmt % args)}\n")
+            line = TOKEN_IN_QUERY.sub("token=…", fmt % args)
+            sys.stderr.write(f"{_now()} {self.address_string()} {line.replace(view_token, '…') if view_token else line}\n")
 
     return Handler
 
@@ -303,9 +411,14 @@ def main() -> None:
             print(f"Schedule on: daily at {os.environ['RADAR_DAILY_AT'].strip()} {time.strftime('%Z')}.", file=sys.stderr)
         else:
             print("Schedule on: sources at 00:00, 08:00, 16:00 UTC; daily at 01:30 UTC.", file=sys.stderr)
+    view = os.environ.get("RADAR_VIEW_TOKEN", "").strip()
+    if view and (len(view) < 16 or view == token):
+        raise SystemExit("RADAR_VIEW_TOKEN must be 16 characters or more and differ from RADAR_API_TOKEN.")
+    byor = Path(os.environ.get("RADAR_BYOR_DIR", "/app/byor"))
     port = int(os.environ.get("RADAR_HTTP_PORT", "8787"))
-    print(f"new-term-radar HTTP API on :{port}", file=sys.stderr)
-    ThreadingHTTPServer(("0.0.0.0", port), handler(jobs, token)).serve_forever()
+    print(f"new-term-radar HTTP API on :{port}" + (f"; tech radar at {public_url('/radar/<view-token>/')}" if view else
+                                                    "; tech radar pages off (no RADAR_VIEW_TOKEN)"), file=sys.stderr)
+    ThreadingHTTPServer(("0.0.0.0", port), handler(jobs, token, view, byor if byor.is_dir() else None)).serve_forever()
 
 
 if __name__ == "__main__":

@@ -32,6 +32,9 @@ Signals:
   python -m radar history  [pull|update|read|sort] [--platform stripe] [--max-usd 20] [--out sellers.csv]
                            every seller on the payment platforms of ⑧, back to 2019 (about $18 for all; see radar/seller_history.py)
   python -m radar mcp      the MCP server on stdio (needs the `mcp` package)
+  python -m radar techradar [--json]   this week's edition of both tech radars (docs/tech-radar.md)
+  python -m radar mark     "name" --ring adopt|hold|drop|auto [--quadrant "Tools & Apps"] [--note "..."]
+                           your call on a term of the self-hosted AI radar
 
 `keywords` builds the keyword table for names you give it, now (about $0.05 a name plus
 $0.09 a call for the volume lookup). `leads` lists what the radar has kept, with the
@@ -55,7 +58,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import asks, breakout, config, feeds, follow, gsc, hn, money, new_sites, notify, pains, reddit, report, review, revenue, \
-    seller_history, sellers, sidelights, sitemaps, sources, store, usecases, youtube
+    seller_history, sellers, sidelights, sitemaps, sources, store, techradar, usecases, youtube
 from .i18n import t
 
 SKIPPABLE = {"x", "hf", "hn", "reddit", "follow", "breakout", "sitemaps", "newsites", "revenue", "asks", "sellers", "gsc", "review", "judge",
@@ -202,6 +205,9 @@ def context(state: Path, names: list[str]) -> dict:
     for name in names:
         lead = store.find(conn, name)
         out.append({"name": name, "lead": lead, "videos": youtube.about(conn, name, lead and lead["repo"])})
+    radar = techradar.on_radar(state, names)
+    for n in out:
+        n["radar"] = radar[n["name"]]
     return {"names": out}
 
 
@@ -293,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
         return serve_mcp()
     prog = "python -m radar" if __package__ == "radar" else "new-term-radar"  # installed, the package has another name
     p = argparse.ArgumentParser(prog=prog, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["daily", "sources", "keywords", "leads", "context", "pains", "history"])
+    p.add_argument("command", choices=["daily", "sources", "keywords", "leads", "context", "pains", "history", "techradar", "mark"])
     p.add_argument("names", nargs="*", help="for `keywords` and `context`: the names to read; for `history`: pull, read, sort or report")
     p.add_argument("--repo", action="append", default=[], metavar="NAME=OWNER/REPO", help="for `keywords`: a name's GitHub repository")
     p.add_argument("--days", type=int, default=7, help="for `leads`: how far back")
@@ -312,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--platform", action="append", choices=sorted(sellers.PLATFORMS), help="for `history pull` and `update`: one platform (default: all)")
     p.add_argument("--max-usd", type=float, help="for `history pull` (default 20), `update` (default 3) and `sort` (default 30): stop at this spend")
     p.add_argument("--workers", type=int, default=32, help="for `history read`: home pages fetched at a time")
+    p.add_argument("--ring", help="for `mark`: adopt, hold, drop or auto")
+    p.add_argument("--quadrant", help="for `mark`: the quadrant of a term the radar has not placed")
+    p.add_argument("--note", default="", help="for `mark`: why, shown on the blip")
     p.add_argument("--rules", action="store_true", help="for `history sort`: keyword rules only, free; a later sort with the model redoes them")
     args = p.parse_args(argv)
     args.skip = {s for s in args.skip.split(",") if s}
@@ -325,6 +334,14 @@ def main(argv: list[str] | None = None) -> int:
         if not args.names:
             p.error("context: give at least one name")
         return cmd_context(args, state)
+    if args.command == "mark":
+        if len(args.names) != 1 or not args.ring:
+            p.error('mark: give one name and --ring, e.g. mark "hermes agent" --ring adopt')
+        try:
+            print(json.dumps(techradar.mark(state, args.names[0], args.ring, args.quadrant, args.note), ensure_ascii=False, indent=1))
+        except ValueError as exc:
+            p.error(str(exc))
+        return 0
     if args.command == "keywords" and not args.names:
         p.error("keywords: give at least one name")
     cfg = config.load(Path(args.config) if args.config else None)
@@ -337,6 +354,12 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_pains(args, cfg)
     if args.command == "history":
         return cmd_history(args, cfg, state)
+    if args.command == "techradar":
+        result = techradar.run(cfg, state)
+        print(json.dumps(result, ensure_ascii=False, indent=1) if args.json else
+              "\n".join(f"{r['radar']} {r['edition']}: {r['blips']} blips {r['by_ring']}" for r in (result[k] for k in techradar.RADARS))
+              + f"\nlens: {result['lens']}")
+        return 0
     return cmd_sources(args, cfg, state) if args.command == "sources" else cmd_daily(args, cfg, state)
 
 

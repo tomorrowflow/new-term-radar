@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- **Tech radar** ([docs/tech-radar.md](docs/tech-radar.md)): two Thoughtworks-style radars drawn with
+  build-your-own-radar, served by the container. `self-hosted-ai` puts the AI things a team can run itself in Models,
+  Platforms & Runtimes, Tools & Apps and Techniques & Standards. A model (`techradar.model`, Claude Haiku 5.5) sorts each
+  lead once. The rings Trial, Assess and Hold come from the evidence; Adopt comes only from the user, through
+  `POST /radar/mark` and the OpenClaw skill. `ai-keywords` rings the keyword table's terms by their decision and places
+  them by format. One edition a week with each blip's movement; rebuilt after every scheduled `daily`.
+- **HTTP API**: `GET /radar/blips`, `POST /radar/mark`, the `techradar` job, and the radar pages behind a read-only
+  `RADAR_VIEW_TOKEN`. `RADAR_PUBLIC_URL` sets the address in the links it hands out. `/context` gives each name's ring.
+- **Blip descriptions**: each keyword blip says what the name is, its search numbers, page one and the decision, and links
+  the name's site, repo and posts, page one's top results, a Google search and Google Trends. Self-hosted blips get the
+  same links.
+
 ## 0.7.0 (2026-11-21)
 
 - **⑨ Just listed: There's An AI For That's own list** (`taaft` feed, PR #11 by @shineforever): read day by day
