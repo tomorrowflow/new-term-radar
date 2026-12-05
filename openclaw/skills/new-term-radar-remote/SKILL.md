@@ -1,6 +1,6 @@
 ---
 name: new-term-radar-remote
-description: Names of new AI models, products and repositories seen in the last 24 hours (X, Hugging Face, Hacker News, Reddit, AI blogs, newsletters, YouTube channels and AI builders' X posts, GitHub breakouts overall and per category such as ai and self-hosted, sitemaps), and a keyword priority table for them sized against Google Ads volume and Google Trends, with prioritize, watch or skip; also checks the newsletters in the agent's own mailbox against the radar, keeps a Thoughtworks-style tech radar (self-hosted AI, and AI keywords) where the user records what they adopted, and writes a German morning news briefing (Berlin, Deutschland, Europa, Welt). Use when the user wants today's new AI keywords, an AI trend radar, keyword research on names they already have, what people complain about for a kind of AI tool, the tech radar, when the user says they adopted, put on hold or dropped a technology, or when the user asks for the news, "Nachrichten" or the morning briefing. Talks to a new-term-radar container over HTTP with curl.
+description: Names of new AI models, products and repositories seen in the last 24 hours (X, Hugging Face, Hacker News, Reddit, AI blogs, newsletters, YouTube channels and AI builders' X posts, GitHub breakouts overall and per category such as ai and self-hosted, sitemaps), and a keyword priority table for them sized against Google Ads volume and Google Trends, with prioritize, watch or skip; also checks the newsletters in the agent's own mailbox against the radar, keeps a Thoughtworks-style tech radar (self-hosted AI, and AI keywords) where the user records what they adopted. Use when the user wants today's new AI keywords, an AI trend radar, keyword research on names they already have, what people complain about for a kind of AI tool, the tech radar, when the user says they adopted, put on hold or dropped a technology. Talks to a new-term-radar container over HTTP with curl.
 metadata: {"openclaw": {"emoji": "📡", "requires": {"bins": ["curl"], "env": ["RADAR_URL", "RADAR_API_TOKEN"]}, "primaryEnv": "RADAR_API_TOKEN"}}
 ---
 
@@ -79,15 +79,9 @@ curl -fsS -H "$AUTH" -H "Content-Type: application/json" \
 
 The answer's `now` is the term's new place. Confirm it to the user in one line with the `page` link from `/radar/blips`. Do not record a mark the user did not ask for, and do not read "I tried X" as adopting it. Ask.
 
-## Free: the news briefing
+## News
 
-The container writes a German news briefing each morning when `RADAR_NEWS_AT` is set: at most five stories each for Berlin, Deutschland, Europa and Welt, and an "Entwicklung" list of stories that run for days. For "what's in the news", "Nachrichten" or "the briefing", read the newest one:
-
-```bash
-curl -fsS -H "$AUTH" "$RADAR_URL/news/latest"
-```
-
-The answer has `report` (`date`, `regions`, `developing`, `notes`), `teaser` (one line per region with its top headline), `markdown` (the full briefing) and `page`. Send the `teaser`, then the `page` link exactly as returned, and say the run date from `report.date`. If `report.date` is not today, say so. If `page` is null, the container has no `RADAR_VIEW_TOKEN`: send the `markdown` instead. A 404 means no briefing has run yet: offer the `news` job below. `notes` names the feeds that failed; pass them on. Do not add stories or details from your own knowledge.
+The news briefing has its own skill, `news-radar`.
 
 ## Paid: queue a job, then poll it
 
@@ -98,7 +92,6 @@ Paid work runs as a job. A job takes minutes, and the container runs one job at 
 | `{"command": "keywords", "names": ["photocraft"], "repos": {"photocraft": "storytold/photocraft"}}` | The keyword table for names the user gives. `repos` is optional. Use at most 8 names in one call | About $0.05 a name plus $0.09 a call. 40 to 90 seconds a name |
 | `{"command": "pains", "topic": "ai headshot"}` | What people complain about for a kind of tool | About $0.05. 1 to 2 minutes |
 | `{"command": "sources"}` | X and Hugging Face only | $0.003 an X account. About 10 seconds each |
-| `{"command": "news"}` | The German news briefing, now. Read it with `/news/latest` when the job is done | About $0.35. About 3 minutes |
 | `{"command": "daily", "skip": ["x", "hf"]}` | Every other signal, then the keyword table for up to 5 names. Leave out `skip` to include X and Hugging Face. `"weekly": ["asks", "sellers"]` adds the Reddit asks and new sellers today | About $0.30. 10 to 15 minutes |
 
 ```bash

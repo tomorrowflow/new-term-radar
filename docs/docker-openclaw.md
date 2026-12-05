@@ -38,11 +38,13 @@ networks:
 
 ## 3. Install the skill in OpenClaw
 
-Copy the skill folder to a skill directory of your OpenClaw instance. The workspace directory has the highest precedence:
+Copy the two skill folders to a skill directory of your OpenClaw instance. The workspace directory has the highest precedence:
 
 ```bash
-cp -r openclaw/skills/new-term-radar-remote ~/.openclaw/workspace/skills/
+cp -r openclaw/skills/new-term-radar-remote openclaw/skills/news-radar ~/.openclaw/workspace/skills/
 ```
+
+`news-radar` reads the news briefing (docs/news.md). It is a skill of its own because OpenClaw shortens every skill description when an agent has many skills, to about 17 characters with 96 skills. A news request then cannot match "Names of new AI mod...", but it matches a skill named `news-radar`.
 
 Then add its settings to `~/.openclaw/openclaw.json`. `apiKey` fills `RADAR_API_TOKEN`, because the skill names that variable as its `primaryEnv`:
 
@@ -53,6 +55,9 @@ Then add its settings to `~/.openclaw/openclaw.json`. `apiKey` fills `RADAR_API_
       "new-term-radar-remote": {
         apiKey: "<the RADAR_API_TOKEN from .env>",
         env: { RADAR_URL: "http://127.0.0.1:8787" }
+      },
+      "news-radar": {
+        env: { RADAR_URL: "http://127.0.0.1:8787", RADAR_API_TOKEN: "<the RADAR_API_TOKEN from .env>" }
       }
     }
   }
@@ -66,6 +71,8 @@ If your agents run in an OpenClaw sandbox, OpenClaw does not inject `env` and `a
 ## 4. Try it
 
 Ask OpenClaw "What has the radar kept this week?". This calls the free `/leads` endpoint. The list is empty until the radar has run at least once.
+
+Ask "Was gibt's Neues?" for the news briefing and its page link.
 
 Then ask for a paid run, for example "Keyword research on PhotoCraft". The skill states the cost before it queues the job.
 
