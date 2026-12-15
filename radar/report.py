@@ -490,7 +490,7 @@ def _minutes(seconds: int) -> str:
 
 
 def daily(cfg: dict, lead: list[dict], b: dict[str, dict], gsc: dict, rev: dict, summ: dict, extra: dict[str, dict]) -> str:
-    lines = [t("title"), *keyword_table(cfg, extra.get("usecases", {"skipped": True})), *_side_lines(extra.get("sidelights", {"skipped": True})),
+    lines = [t("title"), *([t("aisa_wallet_empty")] if extra.get("aisa_wallet_empty") else []), *keyword_table(cfg, extra.get("usecases", {"skipped": True})), *_side_lines(extra.get("sidelights", {"skipped": True})),
              "", t("leads_h"), "", t("leads_cols"), "|---|---|---|---|---|---|"]
     names_ = named(cfg, lead)
     for r in names_[:SHOWN]:
@@ -806,7 +806,7 @@ def posts_lines(rows: list[dict]) -> list[str]:
 
 
 def sources(cfg: dict, lead: list[dict], b: dict[str, dict], extra: dict[str, dict]) -> str:
-    lines = [t("sources_title"), "", t("sources_cols"), "|---|---|---|---|---|"]
+    lines = [t("sources_title"), *(["", t("aisa_wallet_empty")] if extra.get("aisa_wallet_empty") else []), "", t("sources_cols"), "|---|---|---|---|---|"]
     top = named(cfg, lead)[:SHOWN]
     for r in top:
         ex = _cell("<br>".join(_clip(e, 60) for e in r["examples"][:2]))

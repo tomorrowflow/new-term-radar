@@ -289,3 +289,23 @@ def test_without_a_newscatcher_key_the_source_is_quiet(monkeypatch):
     monkeypatch.delenv("NEWSCATCHER_API_KEY", raising=False)
     got = sources.collect([NEWSCATCHER], NOW, 24, lambda url, headers=None: b"must not be fetched")
     assert got.headlines == [] and got.failed == []
+
+
+def _wallet_empty(*a, **k):
+    raise aisa.BillingError("AIsa wallet empty")
+
+
+def test_an_empty_wallet_leads_the_notes_the_page_and_the_teaser(news_cfg, tmp_path, monkeypatch):
+    monkeypatch.setattr(aisa, "chat", _wallet_empty)
+    monkeypatch.setattr(aisa, "_BILLING_ERROR", True)
+    report, md = run(news_cfg, tmp_path)
+    assert report["notes"][0] == render.WALLET_EMPTY
+    assert not any("Modell nicht erreichbar" in n for n in report["notes"])
+    assert md.splitlines()[2] == render.WALLET_EMPTY and md.count(render.WALLET_EMPTY) == 1
+    assert render.teaser(report).splitlines()[0] == render.WALLET_EMPTY
+
+
+def test_without_an_empty_wallet_nothing_is_flagged(news_cfg, tmp_path, monkeypatch):
+    monkeypatch.setattr(aisa, "chat", fake_model())
+    report, md = run(news_cfg, tmp_path)
+    assert render.WALLET_EMPTY not in report["notes"] + [md, render.teaser(report)]

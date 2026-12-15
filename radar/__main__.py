@@ -58,7 +58,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import asks, breakout, config, feeds, follow, gsc, hn, money, new_sites, notify, pains, reddit, report, review, revenue, \
+from . import aisa, asks, breakout, config, feeds, follow, gsc, hn, money, new_sites, notify, pains, reddit, report, review, revenue, \
     seller_history, sellers, sidelights, sitemaps, sources, store, techradar, usecases, youtube
 from .i18n import t
 from .news import briefing as news
@@ -96,7 +96,8 @@ def cmd_sources(args, cfg: dict, state: Path) -> int:
     conn = store.connect(state)
     extra = {"judge": judged, "record": run(lambda: {"recorded": store.record(conn, report.to_record(cfg, lead))})}
     errors = any(b.get("error") for b in (*blocks.values(), *extra.values()))
-    if report.named(cfg, lead) or errors:
+    extra["aisa_wallet_empty"] = aisa.take_billing_error()
+    if report.named(cfg, lead) or errors or extra["aisa_wallet_empty"]:
         _finish(args, report.sources(cfg, lead, blocks, extra), f"New-term radar · sources {date.today()}")
     else:
         print(t("sources_quiet") + "; ".join(f"{k} {v.get('posts', v.get('models', t('dash')))}" for k, v in blocks.items()))
@@ -154,11 +155,12 @@ def cmd_daily(args, cfg: dict, state: Path) -> int:
                          "sidelights" in args.skip or not paying_names(blocks))
     rev = run(lambda: review.review(cfg, conn), "review" in args.skip)
     summ = run(lambda: store.summary(conn))
+    extra["aisa_wallet_empty"] = aisa.take_billing_error()
     text = report.daily(cfg, lead, blocks, found, rev, summ, extra)
     if args.out:
         Path(args.out).with_suffix(".json").write_text(json.dumps(
             {"leads": lead, **blocks, "gsc": found, "review": rev, "summary": summ, "keywords": extra["usecases"],
-             "featured": extra["featured"]}, ensure_ascii=False, indent=1, default=str))
+             "featured": extra["featured"], "aisa_wallet_empty": extra["aisa_wallet_empty"]}, ensure_ascii=False, indent=1, default=str))
     _finish(args, text, f"New-term radar {date.today()}")
     return 0
 

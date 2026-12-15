@@ -33,8 +33,31 @@ CHAT_TIMEOUT = 90
 NO_TEMPERATURE = re.compile(r"^claude-[a-z]+-5")   # Claude 5 models answer 400 to `temperature`
 
 
+BILLING_URL = "https://console.aisa.one/billing"
+
+
 class AisaError(RuntimeError):
     pass
+
+
+class BillingError(AisaError):
+    """The wallet is empty: every paid request fails until someone tops it up."""
+
+
+_BILLING_ERROR = False
+
+
+def _wallet_empty() -> BillingError:
+    global _BILLING_ERROR
+    _BILLING_ERROR = True
+    return BillingError(f"AIsa wallet empty: top up at {BILLING_URL}")
+
+
+def take_billing_error() -> bool:
+    """Whether a request met an empty wallet since the last call; resets the flag."""
+    global _BILLING_ERROR
+    seen, _BILLING_ERROR = _BILLING_ERROR, False
+    return seen
 
 
 def key() -> str:
@@ -65,6 +88,8 @@ def _post(url: str, body, timeout: int) -> dict:
         with urllib.request.urlopen(req, timeout=timeout) as res:
             return json.load(res)
     except urllib.error.HTTPError as exc:
+        if exc.code == 402:
+            raise _wallet_empty() from exc
         raise AisaError(f"HTTP {exc.code}: {' '.join(exc.read().decode('utf-8', 'replace').split())[:200]}") from exc
     except (OSError, ValueError) as exc:
         raise AisaError(f"{type(exc).__name__}: {exc}") from exc
@@ -79,6 +104,9 @@ def call(calls: list[dict]) -> tuple[dict[str, dict], int]:
         raise AisaError(f"{len(calls)} calls in one batch, the cap is {MAX_CALLS}")
     body = _post(ROUTER, {"calls": calls}, TIMEOUT)
     if "error" in body:
+        code = str(body["error"].get("code", "")) if isinstance(body["error"], dict) else ""
+        if "insufficient" in code and "balance" in code:     # the router reports it in a 200 body
+            raise _wallet_empty()
         raise AisaError(str(body["error"].get("message") or body["error"])[:200])
     out, cost = {}, 0
     for r in body.get("results", []):

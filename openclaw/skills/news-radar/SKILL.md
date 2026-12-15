@@ -24,7 +24,9 @@ Reply with:
 1. The run date from `report.date`. If it is not today, say so.
 2. The `teaser`.
 3. The `page` link, exactly as returned. If `page` is null, send the `markdown` instead.
-4. The feeds named in `report.notes`, if any failed.
+4. Every note in `report.notes` except the Kite-Stand line.
+
+If the `teaser` starts with ⚠️, send it first, unchanged: the AIsa wallet is empty.
 
 When the user asks about one region or story, answer from `report` and its links. Do not add stories or details from your own knowledge.
 

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from radar import __main__ as cli
-from radar import snap
+from radar import aisa, snap
 from radar import breakout, config, gsc, i18n, judge, new_sites, notify, report, review, sitemaps, store
 from radar import page_age as _page_age
 from radar.sources import base_name, novel_names
@@ -2895,3 +2895,77 @@ def test_chat_cost_due_window_x_age_missing_visits_and_fan_out_modifiers(cfg, tm
     assert mods.get("github") == 2 and mods.get("2026") == 2
     ai_text = "\n".join(report._ai_lines(job_rows, cfg))
     assert "fan-out modifiers: 2026 (2), github (2)" in ai_text
+
+
+# --- an empty AIsa wallet ------------------------------------------------------------------------
+
+_REAL_POST = aisa._post     # conftest swaps it for a refusal in every test
+
+
+def _wallet_402(monkeypatch):
+    import io
+    import urllib.error
+    body = b'{"error":{"code":"insufficient_wallet_balance"}}'
+
+    def refuse(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, 402, "x", {}, io.BytesIO(body))
+    monkeypatch.setenv("AISA_API_KEY", "k")
+    monkeypatch.setattr(aisa, "_post", _REAL_POST)
+    monkeypatch.setattr(aisa.urllib.request, "urlopen", refuse)
+
+
+def test_a_402_names_the_billing_page_and_is_reported_once(monkeypatch):
+    aisa.take_billing_error()
+    _wallet_402(monkeypatch)
+    with pytest.raises(aisa.BillingError, match="console.aisa.one/billing"):
+        aisa.chat("m", "s", "u")
+    assert aisa.take_billing_error() is True
+    assert aisa.take_billing_error() is False
+
+
+def test_a_router_body_with_an_insufficient_balance_error_is_a_billing_error(monkeypatch):
+    aisa.take_billing_error()
+    monkeypatch.setattr(aisa, "_post", lambda *a: {"error": {"code": "insufficient_wallet_balance"}})
+    with pytest.raises(aisa.BillingError):
+        aisa.call([{"call_id": "a"}])
+    assert aisa.take_billing_error() is True
+
+
+def test_a_server_error_is_no_billing_error(monkeypatch):
+    import io
+    import urllib.error
+    aisa.take_billing_error()
+    monkeypatch.setenv("AISA_API_KEY", "k")
+    monkeypatch.setattr(aisa, "_post", _REAL_POST)
+
+    def boom(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, 500, "x", {}, io.BytesIO(b"oops"))
+    monkeypatch.setattr(aisa.urllib.request, "urlopen", boom)
+    with pytest.raises(aisa.AisaError) as err:
+        aisa.chat("m", "s", "u")
+    assert not isinstance(err.value, aisa.BillingError)
+    assert aisa.take_billing_error() is False
+
+
+def test_the_daily_report_opens_with_the_wallet_banner_only_when_it_is_empty(cfg):
+    args = (cfg, [], {k: {"skipped": True} for k in ("x", "hf", "breakout", "sitemap")}, {"skipped": True}, {"skipped": True}, {"skipped": True})
+    banner = i18n.t("aisa_wallet_empty")
+    assert report.daily(*args, {"aisa_wallet_empty": True}).splitlines()[0:2] == [i18n.t("title"), banner]
+    assert banner not in report.daily(*args, {})
+
+
+def test_a_daily_run_met_by_an_empty_wallet_says_so_in_the_report_and_the_json(tmp_path, monkeypatch):
+    aisa.take_billing_error()
+    _wallet_402(monkeypatch)
+
+    def spends(cfg, state):
+        try:
+            aisa.chat("m", "s", "u")
+        except aisa.AisaError as exc:
+            return {"error": str(exc)}
+    monkeypatch.setattr(cli.sources, "x_new", spends)
+    out = tmp_path / "report.md"
+    cli.main(["daily", "--config", str(_write_config(tmp_path)), "--state", str(tmp_path / "s"), "--out", str(out),
+              "--skip", "hf,hn,reddit,breakout,sitemaps,newsites,review"])
+    assert i18n.t("aisa_wallet_empty") in out.read_text()
+    assert json.loads(out.with_suffix(".json").read_text())["aisa_wallet_empty"] is True

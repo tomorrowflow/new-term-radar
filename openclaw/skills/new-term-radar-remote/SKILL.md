@@ -119,6 +119,7 @@ A keyword table row has `phrase`, `kind` (`name` or `generic`), `names`, `new`, 
 - `source` "searched" means people really searched it together with the name. That is stronger than a phrase the model proposed.
 - A row with `demoted` was rising, but page one is crowded, so it moved to watch.
 - If `incomplete`, `posts_error`, `related_errors` or `country_errors` is set, or a signal's block holds `error`, a source failed. Name it. A thin table is not a quiet market.
+- A report that starts with "⚠️ AIsa wallet empty" means paid lookups failed. Tell the user first, with the top-up link https://console.aisa.one/billing. The report is incomplete.
 - The first `daily` run in a new container only builds snapshots, so it reports GitHub breakouts and little else. Say so.
 
 ## Free: newsletters in your inbox

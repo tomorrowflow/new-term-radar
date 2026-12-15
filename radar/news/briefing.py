@@ -132,6 +132,8 @@ def _ask(model: str, system: str, user: str, max_tokens: int, errors: list[str])
         return ""
     try:
         return aisa.chat(model, system, user, max_tokens=max_tokens)
+    except aisa.BillingError:
+        return ""           # reported once, as render.WALLET_EMPTY
     except aisa.AisaError as exc:
         errors.append(str(exc)[:120])
         return ""
@@ -290,7 +292,7 @@ def run(cfg: dict, state: Path, now: datetime | None = None, get: Fetch | None =
     report = {"date": today.isoformat(),
               "regions": {r: [entry(s) for s in regions[r]] for r in REGIONS},
               "developing": [{**entry(s), "day": day, "new": s.new_today} for s, day in developing],
-              "notes": notes(got, now, errors)}
+              "notes": notes(got, now, errors, aisa.take_billing_error())}
     rows = [memory.Row(e["id"], r, e["title"], e["summary"], e["outlets"], [(x["outlet"], x["url"]) for x in e["links"]], True)
             for r in REGIONS for e in report["regions"][r]]
     rows += [memory.Row(e["id"], (s.region or s.region_hint), e["title"], e["summary"], e["outlets"],
@@ -302,8 +304,10 @@ def run(cfg: dict, state: Path, now: datetime | None = None, get: Fetch | None =
     return report
 
 
-def notes(got, now: datetime, errors: list[str]) -> list[str]:
-    out = [render.KITE_DOWN] if got.kite_down else []
+def notes(got, now: datetime, errors: list[str], wallet_empty: bool = False) -> list[str]:
+    out = [render.WALLET_EMPTY] if wallet_empty else []
+    if got.kite_down:
+        out.append(render.KITE_DOWN)
     if got.failed:
         out.append("Nicht erreichbar: " + ", ".join(got.failed) + ".")
     if errors:

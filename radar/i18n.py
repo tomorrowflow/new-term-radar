@@ -113,6 +113,8 @@ T = {
     "kind_sitemap": ("③ sitemaps", "③ 竞品"), "kind_newsite": ("③ new site", "③ 新站"), "kind_watch": ("watch", "观察词"),
     # daily report
     "title": ("## New-term radar", "## 新词雷达"),
+    "aisa_wallet_empty": ("> ⚠️ **AIsa wallet empty.** Paid lookups and model calls failed in this run, so sections below are incomplete. Top up at https://console.aisa.one/billing",
+                          "> ⚠️ **AIsa 余额不足。** 本次运行中付费查询和模型调用均失败,下面的部分内容不完整。请在 https://console.aisa.one/billing 充值"),
     "leads_h": ("### Candidate new terms (names first; terms you already cover are marked)",
                 "### 候选新词(判为专有名词的排前面;已覆盖的会标出)"),
     "tags_note": ("🎬 video · 🎙 voice · 🖼 image: what the thing makes, the usual order of what visitors pay for (video > voice > image > text). "

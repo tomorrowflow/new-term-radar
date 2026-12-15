@@ -31,7 +31,7 @@ A source that cannot be reached, or whose format changed, is left out and named 
 4. **Classify**, 25 stories a call. The model gives each story its region, hard or soft, a German headline and two German sentences, and the id of the earlier story it continues, with one line on what is new. The feed's region is only a hint. A field the model gets wrong falls back to the feed's own (region, wording) with a warning on stderr.
 5. **Select**. Soft stories (sport, celebrities, TV and culture reviews, lifestyle, real-estate curiosities) stay out, however many outlets carry them: Kite counts 20 to 110 outlets for a big story, so a cup match or a TV show would otherwise take a slot most days. The rest are ranked by outlets; on a tie, a story with a tagesschau or DLF link wins. A story with one outlet comes in only when its region has fewer than five others.
 6. **Remember** the reported stories in `state/news.db`, apart from `radar.db`. A story on its fourth day or later, and one that was in yesterday's top five with nothing new, goes to **Entwicklung**. `days` grows once a day, so running twice on one day changes nothing. Rows not seen for `keep_days` are deleted.
-7. **Report** in Markdown and JSON: `{"date", "regions": {"berlin": [...], ...}, "developing": [...], "notes": [...]}`. The footer names the failed sources and how old Kite is.
+7. **Report** in Markdown and JSON: `{"date", "regions": {"berlin": [...], ...}, "developing": [...], "notes": [...]}`. The footer names the failed sources and how old Kite is. When the AIsa wallet is empty (HTTP 402), the first note is `render.WALLET_EMPTY`: the Markdown shows it under the heading, the teaser starts with it, and the footer does not repeat it.
 
 ## config.json
 
