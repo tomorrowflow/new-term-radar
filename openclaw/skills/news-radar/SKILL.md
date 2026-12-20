@@ -2,6 +2,12 @@
 name: news-radar
 description: "Nachrichten/News: today's German news briefing from the radar container, at most five hard-news stories each for Berlin, Deutschland, Europa and Welt, plus stories that run for days, with a link to the briefing page. Use when the user asks for the news, Nachrichten, \"was gibt's Neues\", the News-Radar, the morning briefing or the news page link. Read it from the container with curl; do not compile news yourself."
 metadata: {"openclaw": {"emoji": "📰", "requires": {"bins": ["curl"]}}}
+triggers:
+  - "nachrichten"
+  - "was gibt's neues"
+  - "news radar"
+  - "today's news"
+  - "news briefing link"
 ---
 
 # News radar

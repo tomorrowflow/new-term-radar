@@ -2,6 +2,12 @@
 name: new-term-radar-remote
 description: Names of new AI models, products and repositories seen in the last 24 hours (X, Hugging Face, Hacker News, Reddit, AI blogs, newsletters, YouTube channels and AI builders' X posts, GitHub breakouts overall and per category such as ai and self-hosted, sitemaps), and a keyword priority table for them sized against Google Ads volume and Google Trends, with prioritize, watch or skip; also checks the newsletters in the agent's own mailbox against the radar, keeps a Thoughtworks-style tech radar (self-hosted AI, and AI keywords) where the user records what they adopted. Use when the user wants today's new AI keywords, an AI trend radar, keyword research on names they already have, what people complain about for a kind of AI tool, the tech radar, when the user says they adopted, put on hold or dropped a technology. Talks to a new-term-radar container over HTTP with curl.
 metadata: {"openclaw": {"emoji": "📡", "requires": {"bins": ["curl"], "env": ["RADAR_URL", "RADAR_API_TOKEN"]}, "primaryEnv": "RADAR_API_TOKEN"}}
+triggers:
+  - "new ai models"
+  - "term radar"
+  - "keyword priority table"
+  - "what's new in ai today"
+  - "github breakouts"
 ---
 
 # New-term radar (container)
